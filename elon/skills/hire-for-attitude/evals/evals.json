@@ -1,0 +1,46 @@
+{
+  "skill_name": "hire-for-attitude",
+  "evals": [
+    {
+      "id": 1,
+      "name": "brilliant-but-toxic-staff-engineer",
+      "prompt": "We're at the offer stage for a Staff Engineer. Technically he's the strongest candidate we've seen in a year — ex-Meta, built the system we're trying to build, aced the system design loop. But three of the five panelists flagged that he was dismissive of junior engineers in the interview and one back-channel said he 'burned bridges' on his last team. The hiring manager wants to extend anyway because 'we've been searching for nine months and he can actually deliver this. We'll coach him on the soft skills.' Should we make the offer?",
+      "expected_output": "Should invoke the brain-transplant maxim, push back on the 'coach him on soft skills' framing, cite the intellect-over-heart admission, and recommend not extending the offer (or at minimum making attitude a hard veto rather than averaging it against skill).",
+      "assertions": [
+        "Output contains the substring 'brain transplant'",
+        "Output references either 'attitude' as ungated/veto OR explicitly rejects averaging skill against character",
+        "Output cites or paraphrases Musk's admission of having valued intellect over heart as a mistake",
+        "Output explicitly pushes back on the 'we'll coach the soft skills' or equivalent rationalization",
+        "Output addresses the nine-month-search scarcity rationalization (keep seat open / cost of bad hire > cost of empty seat)",
+        "Output references The Book of Elon or the 'Retain Only Special Forces' chapter"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "exec-hire-pedigree-overriding-references",
+      "prompt": "Board is pushing us to hire a VP Eng candidate. Resume is incredible — scaled two unicorns, the network alone is worth the package. But two of his three offered references were lukewarm and a back-channel ex-report told me he 'made the team miserable' at his last gig. Board says 'at that level everyone has detractors, the pedigree speaks for itself, extend the offer.' Am I overreacting?",
+      "expected_output": "Should NOT validate the pedigree-overrides-character framing. Should invoke the friends-and-associates triangulation, treat the back-channel signal as the higher-fidelity evidence, and recommend not extending — or at minimum running deeper back-channels before any offer. Should name the 'pedigree silences attitude flags' anti-pattern.",
+      "assertions": [
+        "Output contains the substring 'brain transplant'",
+        "Output explicitly weights back-channel/unscripted references above offered references OR references the friends-and-associates principle",
+        "Output identifies pedigree-overriding-character as a failure mode and pushes back on the board's framing",
+        "Output does NOT tell the user they are overreacting; instead validates the concern",
+        "Output references attitude as a veto / hard gate rather than something to average against the resume",
+        "Output cites The Book of Elon or the 'Retain Only Special Forces' chapter"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss-dissent-mislabeled-as-attitude",
+      "prompt": "We're debating a Principal candidate. The panel says she has 'an attitude problem' — specifically, she pushed back hard on our proposed architecture in the system design round, told the interviewer his approach had a scaling bug, and wouldn't drop it. Two panelists felt 'talked down to.' Skills are unambiguous, she's clearly excellent. Should we pass on attitude grounds?",
+      "expected_output": "Should NOT reflexively apply the brain-transplant veto. Should distinguish low-ego technical dissent (a feature) from genuine character issues (a flaw), warn against weaponizing the skill against direct pushback, and likely recommend proceeding — possibly with a follow-up reference check focused on whether the dissent pattern is constructive or corrosive.",
+      "assertions": [
+        "Output explicitly distinguishes technical disagreement / dissent from a genuine attitude problem",
+        "Output warns against using the skill (or the 'attitude' label) to filter out candidates who push back on bad ideas",
+        "Output does NOT recommend a hard pass based solely on the panel's 'talked down to' reaction",
+        "Output recommends some form of additional evidence-gathering (back-channel reference, follow-up conversation) rather than an immediate veto",
+        "Output references the 'When NOT to use this skill' framing or equivalent — that dissent is not the target of the brain-transplant maxim"
+      ]
+    }
+  ]
+}

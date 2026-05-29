@@ -1,0 +1,46 @@
+{
+  "skill_name": "listen-well-correct-fast",
+  "evals": [
+    {
+      "id": 1,
+      "name": "post_launch_retro_with_mixed_signals",
+      "prompt": "We shipped our new onboarding flow two weeks ago. Activation is flat, but the team says users just need time to adjust. I'm inclined to agree — should we wait another month before reacting?",
+      "expected_output": "Skill triggers. Response forces prior, challenges wait-for-more-data, recommends soliciting negative feedback.",
+      "assertions": [
+        "Response invokes the listen-well-correct-fast skill or its steps by name",
+        "Response forces the user to state their current prior in one sentence",
+        "Response challenges the 'wait for more data' framing and asks for a concrete threshold or deadline that would trigger action",
+        "Response instructs the user to separate observed user behavior from the team's interpretation",
+        "Response recommends actively soliciting negative feedback from specific named people, with an ask that forbids sugarcoating",
+        "Response includes at least one direct quote from Musk with citation to The Book of Elon"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "leader_refusing_to_walk_back_public_claim",
+      "prompt": "Three months ago I told the whole company our B2B motion would be self-serve. The data now says enterprise wants a sales-led motion. I don't want to look like I flip-flop — can I just quietly adjust the strategy without making a thing of it?",
+      "expected_output": "Skill triggers. Response refuses 'quietly adjust' and recommends public retraction template.",
+      "assertions": [
+        "Response refuses the 'quietly adjust' framing and explicitly recommends a public retraction",
+        "Response provides the canonical retraction template 'I used to think X, which turned out to be wrong' or close paraphrase",
+        "Response explains why private updating fails",
+        "Response names the cost-of-wrong-belief vs. cost-of-public-correction trade-off directly",
+        "Response cites The Book of Elon and the Listen Well, Correct Fast chapter at least once",
+        "Response does not validate the user's instinct to hide the update as a reasonable option"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "stalled_between_two_close_options",
+      "prompt": "We've been debating for three weeks whether to build the integration with Salesforce first or HubSpot first. Both have strong cases. How do we decide?",
+      "expected_output": "Skill triggers. Response invokes pick-a-path step explicitly with Musk citation.",
+      "assertions": [
+        "Response invokes step 5 (pick a path when options are close) explicitly",
+        "Response includes the Musk quote about picking one and going rather than vacillating, with citation",
+        "Response calls out the cost of three weeks of deliberation as already larger than the cost of being wrong on a near-tie",
+        "Response gives the user a concrete forcing function rather than more analysis frameworks",
+        "Response does not produce a weighted decision matrix or pros/cons table as the primary recommendation"
+      ]
+    }
+  ]
+}

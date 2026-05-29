@@ -1,0 +1,44 @@
+{
+  "skill_name": "dilbert-test",
+  "evals": [
+    {
+      "id": 1,
+      "name": "explicit ridiculous-rule complaint",
+      "prompt": "Our expense policy requires three VP approvals for any purchase over $20, even office snacks. I literally had to get our CFO to sign off on a $24 box of pens last week. This rule is ridiculous but everyone just shrugs and follows it. What should I do?",
+      "expected_output": "Skill should run the Dilbert test on the $20 approval rule, force the user to name the human owner, default to deleting/raising the threshold, and warn against optimizing the absurd workflow.",
+      "assertions": [
+        "Response references the Dilbert cartoon framing or quotes Musk's Dilbert test line",
+        "Response instructs the user to identify a named human owner of the rule (not a department)",
+        "Response recommends deleting or changing the rule rather than optimizing/automating the approval flow",
+        "Response cites The Book of Elon or the Simplicity Wins chapter",
+        "Response includes at least one direct quoted line attributed to Musk or The Book of Elon"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "two-teams-contradict near-miss process audit",
+      "prompt": "I'm auditing our deploy pipeline. There's a mandatory 'security signoff' step before every production push. When I asked the security team what they're checking, they said 'that's actually the SRE team's gate, we just rubber-stamp it.' When I asked SRE, they said 'no, that's a security review, we don't even look at it.' Neither team owns it. The step adds 2 days to every deploy. How do I handle this?",
+      "expected_output": "Skill should recognize the classic fiberglass-mat pattern (two teams each think the other owns the requirement), invoke the Dilbert test, and push toward deletion rather than process improvement.",
+      "assertions": [
+        "Response explicitly references the fiberglass-mat anecdote or the pattern of two teams each thinking the other owns a requirement",
+        "Response invokes the Dilbert test or the 'common sense as your guide' framing",
+        "Response recommends deleting the security-signoff step rather than streamlining or automating it",
+        "Response warns against optimizing/accelerating a process that should not exist, or quotes 'the most common mistake of smart engineers is to optimize a thing that should not exist'",
+        "Response cites The Book of Elon (Simplicity Wins or The Algorithm chapter)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "legacy rule with no current owner",
+      "prompt": "We have a rule in our engineering handbook that says all database migrations must be reviewed by the 'Data Governance Committee.' That committee was dissolved 18 months ago when the org restructured. Engineers are now emailing migrations into a shared inbox that nobody reads, waiting 5 business days, and then deploying anyway. Should we just formalize the current practice?",
+      "expected_output": "Skill should call out the absent owner, run the Dilbert test on a rule whose committee no longer exists, and push to delete the rule outright rather than codify a workaround.",
+      "assertions": [
+        "Response identifies that the rule has no living/current owner and uses that as grounds for deletion",
+        "Response references the Dilbert test or 'common sense as your guide' principle",
+        "Response recommends deleting the rule, not formalizing the email-into-the-void workaround",
+        "Response references the principle that requirements must come from a named person, not a department/committee, or quotes that idea from The Book of Elon",
+        "Response cites The Book of Elon or the Simplicity Wins chapter"
+      ]
+    }
+  ]
+}

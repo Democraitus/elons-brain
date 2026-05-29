@@ -1,0 +1,48 @@
+{
+  "skill_name": "magic-wand-number",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cost_target_for_battery_pack",
+      "prompt": "We're planning a new battery pack for our EV. Industry pricing is around $130/kWh and our internal team is targeting $120/kWh next year, a 7-8% improvement. Does that sound like a reasonable target?",
+      "expected_output": "Skill triggers. Refuses incremental target, derives magic wand floor, computes Idiot Index.",
+      "assertions": [
+        "Response explicitly identifies the $120/kWh target as reasoning by analogy off the current $130/kWh number",
+        "Response instructs the user to decompose the pack into raw material inputs",
+        "Response instructs the user to price those inputs at a commodity market rather than at vendor prices",
+        "Response uses the term 'Magic Wand Number' or 'floor'",
+        "Response computes or instructs the user to compute the Idiot Index",
+        "Response challenges or rejects the 7-8% delta target",
+        "Response cites Musk or The Book of Elon at least once"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "latency_budget_for_api_endpoint",
+      "prompt": "Our recommendation API takes 800ms p50. Team thinks we can get it to 600ms with some caching. What target should we set for next quarter?",
+      "expected_output": "Skill triggers. Decomposes irreducible latency inputs, derives magic wand floor.",
+      "assertions": [
+        "Response decomposes the 800ms into irreducible inputs (network RTT, CPU compute, model inference, DB lookup, serialization)",
+        "Response prices each input at a physical or commodity floor",
+        "Response produces or instructs the user to produce a Magic Wand Number for end-to-end latency",
+        "Response identifies the proposed 600ms target as a small-delta-off-current-number target and pushes back",
+        "Response reframes the engineering question as 'how do we get the atoms in the right shape more efficiently'",
+        "Response cites Musk or The Book of Elon at least once"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "vendor_quote_acceptance",
+      "prompt": "A vendor quoted us $13,000 per unit for a custom machined bracket. We have budget for it. Should we just buy it?",
+      "expected_output": "Skill triggers. Refuses purchase, computes raw cost and Idiot Index, references half-nozzle jacket.",
+      "assertions": [
+        "Response refuses to endorse the purchase without first computing the raw material cost of the bracket",
+        "Response explicitly invokes the Idiot Index concept",
+        "Response references the half nozzle jacket example or an equivalent comparison from the source",
+        "Response instructs the user to obtain the bill of materials and commodity-price each input",
+        "Response states that a high Idiot Index indicates either over-complex design or inefficient manufacturing, not a fair price",
+        "Response cites Musk or The Book of Elon at least once"
+      ]
+    }
+  ]
+}

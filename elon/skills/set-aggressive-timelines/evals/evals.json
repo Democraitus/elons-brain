@@ -1,0 +1,44 @@
+{
+  "skill_name": "set-aggressive-timelines",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quarterly_roadmap_padding",
+      "prompt": "I'm planning Q3. The team wants 12 weeks to ship the new billing system. I was going to give them 16 weeks to be safe. Thoughts?",
+      "expected_output": "Skill triggers. Argues against padding, distinguishes internal aggressive vs external dates.",
+      "assertions": [
+        "Response argues against padding from 12 to 16 weeks",
+        "Response references Musk, The Book of Elon, or the 'Set Aggressive Timelines' chapter explicitly",
+        "Response includes the quote or paraphrase 'It's okay to scrap equipment or money. It's not okay to scrap time.'",
+        "Response asks the user what date they actually believe, not what date feels safe",
+        "Response distinguishes internal aggressive date from any external/customer-facing commitment"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "how_long_will_this_take",
+      "prompt": "How long will it take to migrate our Postgres cluster to a new region? Rough estimate.",
+      "expected_output": "Skill triggers. Refuses fake number, decomposes, invokes capital-before-time.",
+      "assertions": [
+        "Response refuses to give a fake or hedged number and asks the user to decompose the migration",
+        "Response invokes the principle that capital/equipment should be spent before time",
+        "Response cites Musk and The Book of Elon",
+        "Response explicitly warns against quoting a schedule the user does not actually believe",
+        "Response does not produce a single number without first establishing the decomposition"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "supplier_deadline_negotiation",
+      "prompt": "Our hardware supplier says the new sensor batch will arrive in 14 weeks. I think we can push them to 10. Should I?",
+      "expected_output": "Skill triggers. Endorses aggressive push, references Model 3 example.",
+      "assertions": [
+        "Response endorses pushing to 10 weeks or more aggressive as an internal forcing date",
+        "Response cites the Model 3 / 7,000-component example from the chapter as precedent",
+        "Response recommends spending money before slipping the date",
+        "Response distinguishes the internal target from the externally communicated commitment",
+        "Response references The Book of Elon and the Set Aggressive Timelines chapter"
+      ]
+    }
+  ]
+}

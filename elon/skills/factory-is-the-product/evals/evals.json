@@ -1,0 +1,43 @@
+{
+  "skill_name": "factory-is-the-product",
+  "evals": [
+    {
+      "id": 1,
+      "name": "user_scaling_deploy_pipeline_without_naming_factory",
+      "prompt": "We're shipping our ML model to more customers and the deploy keeps breaking. I want to spend the next quarter making the model itself more accurate so customers see more value. What should I prioritize?",
+      "expected_output": "Skill triggers. Names deploy pipeline as factory, recommends shifting from model to pipeline.",
+      "assertions": [
+        "Response explicitly invokes the 'factory is the product' framing or names the deploy/ship pipeline as the 'factory'",
+        "Response cites at least one direct Musk quote from the chapter, with attribution to The Book of Elon",
+        "Response recommends shifting effort away from model-accuracy work and toward the deploy/production system",
+        "Response references the 10x-100x effort ratio",
+        "Response identifies that 'deploy keeps breaking' is the binding constraint"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "hardware_startup_v2_planning",
+      "prompt": "We're a hardware startup. V1 of our device shipped. For V2 we have a list of 15 design improvements we want to make to the device. Help me prioritize the list.",
+      "expected_output": "Skill triggers. Challenges device-only framing, asks for factory V2 plan.",
+      "assertions": [
+        "Response challenges the framing by asking what the V2 plan for the factory/production line is",
+        "Response cites the 5x-10x improvement on a roughly two-year iteration cycle claim",
+        "Response recommends a concrete reallocation of resources from device design toward manufacturing system design",
+        "Response warns against the 'design first, throw to manufacturing later' sequencing",
+        "Response asks for or recommends defining a measurable factory metric"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "single_bespoke_deliverable_should_not_trigger_strong",
+      "prompt": "I need to write one keynote speech for a conference next month. Help me outline it.",
+      "expected_output": "Skill does NOT trigger for one-off bespoke work.",
+      "assertions": [
+        "Response does NOT push the 'factory is the product' framing as the primary recommendation",
+        "Response either omits the skill entirely or explicitly notes that this is a one-off",
+        "Response focuses on the actual task rather than reframing it as a production system problem",
+        "Response does not cite Musk quotes about manufacturing or factories"
+      ]
+    }
+  ]
+}

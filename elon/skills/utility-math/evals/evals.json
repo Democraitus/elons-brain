@@ -1,0 +1,44 @@
+{
+  "skill_name": "utility-math",
+  "evals": [
+    {
+      "id": 1,
+      "name": "compare-two-side-projects",
+      "prompt": "I have two side project ideas and limited time. Idea A: a Chrome extension that auto-formats LinkedIn posts. Idea B: an open-source library for radiologists to batch-anonymize DICOM files before research sharing. Which should I build?",
+      "expected_output": "Skill triggers. Response applies N x deltaU, estimates concrete numbers, invokes symmetry, gives verdict.",
+      "assertions": [
+        "Response invokes the utility = N x delta-U framework explicitly",
+        "Response estimates or asks for concrete N for both ideas",
+        "Response estimates or asks for concrete per-person improvement for both ideas, measured against the current state of the art",
+        "Response explicitly states that the smaller-audience option is NOT automatically worse for having fewer users, citing the symmetry principle",
+        "Response delivers a concrete verdict rather than only listing pros and cons"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "kill-vanity-feature",
+      "prompt": "Our team wants to spend the next sprint adding a dark mode toggle to our internal analytics dashboard. It would be a cool refactor and the designers are excited. Should we do it?",
+      "expected_output": "Skill triggers. Response challenges 'cool refactor' justification, demands N/deltaU, considers opportunity cost.",
+      "assertions": [
+        "Response challenges the justification ('cool refactor', 'designers excited') as not constituting utility",
+        "Response asks for or estimates N and delta-U for the dark mode toggle",
+        "Response applies the state-of-the-art / baseline check (users already have a working dashboard)",
+        "Response considers opportunity cost / net contribution",
+        "Response gives a directional recommendation rather than punting"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "career-decision-status-vs-impact",
+      "prompt": "I got two job offers. Offer 1: prestigious AI lab, working on a research demo that maybe 50 internal people will see, great resume line. Offer 2: small healthtech startup, building triage software that ~3,000 ER nurses would use daily. Pay is similar. Which?",
+      "expected_output": "Skill triggers. Response separates prestige from utility, estimates N and deltaU, recommends based on math.",
+      "assertions": [
+        "Response treats 'great resume line' / prestige as status, not as utility",
+        "Response estimates N for both roles and contrasts them",
+        "Response estimates delta-U for both",
+        "Response computes or compares the products N x delta-U for the two offers",
+        "Response gives a clear recommendation grounded in the utility math"
+      ]
+    }
+  ]
+}

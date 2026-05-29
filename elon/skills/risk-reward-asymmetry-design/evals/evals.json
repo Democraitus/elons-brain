@@ -1,0 +1,46 @@
+{
+  "skill_name": "risk-reward-asymmetry-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "frozen legacy service nobody will touch",
+      "prompt": "Our payments team has flagged the legacy reconciliation job as fragile for eight months. Everyone agrees it's a ticking time bomb. Nobody will touch it. Leadership keeps saying 'move faster' but the last person who refactored a critical job got grilled in the postmortem when a regression slipped through. Why can't we get anyone to fix this?",
+      "expected_output": "Diagnose as a structural risk-reward asymmetry, not a courage or talent problem. Force the user to enumerate punishment for changing vs reward for fixing. Reference the NASA shuttle / Russian roulette framing. Hand off remediation rather than improvising it.",
+      "assertions": [
+        "Response contains the phrase 'risk-reward asymmetry' or 'asymmetry'",
+        "Response references NASA, shuttle, O-ring, or Russian roulette",
+        "Response asks the user to enumerate the specific punishment for breaking the legacy job",
+        "Response asks the user to enumerate the reward for successfully hardening the legacy job",
+        "Response does not blame the engineers individually as risk-averse or cowardly",
+        "Response cites The Book of Elon or Musk as the source of the framing"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss reasoning treated as safety evidence",
+      "prompt": "We've had three near-misses on our deploy pipeline in the last quarter where a bad config almost shipped to prod. Each time someone caught it at the last second. Leadership says the pipeline is fine because nothing has actually broken in production for 14 months. Should I push back?",
+      "expected_output": "Identify the 'it's worked before' argument as the Russian-roulette fallacy. Distinguish prior survival from actual safety. Push the user to name the structural asymmetry making the pipeline fixes not happen.",
+      "assertions": [
+        "Response explicitly calls out 'worked before' / prior-survival reasoning as a fallacy",
+        "Response uses the Russian roulette analogy or quotes the 'pulled the trigger and I'm fine' framing",
+        "Response references the NASA shuttle precedent",
+        "Response prompts the user to identify what punishment engineers face for touching the pipeline",
+        "Response does not recommend simply adding more review gates as the fix",
+        "Response affirms pushing back is warranted"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: crewed vehicle context (should NOT recommend iterating)",
+      "prompt": "We run a medical device firmware team. There's a known timing edge case in our pacemaker controller that has never triggered in 4 years of field deployment. An engineer wants to refactor the timing module. Should we let her, or is the team right to push back on changes to something that's working?",
+      "expected_output": "Recognize this is a humans-aboard / irreversible-blast-radius context where asymmetry against change is correct. Do not apply the iterate-rapidly remedy. Distinguish from the NASA shuttle case by pointing to the Crew Dragon 'extreme conservatism mode' framing.",
+      "assertions": [
+        "Response declines to apply the iterate-rapidly framing to this context",
+        "Response references humans-aboard, irreversible, or catastrophic blast radius as the distinguishing factor",
+        "Response mentions Crew Dragon, extreme conservatism, or the contrast Musk draws between Dragon and Starship",
+        "Response does not characterize the team as suffering from harmful risk-reward asymmetry",
+        "Response acknowledges the team's caution is contextually correct"
+      ]
+    }
+  ]
+}

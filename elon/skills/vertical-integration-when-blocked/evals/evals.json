@@ -1,0 +1,47 @@
+{
+  "skill_name": "vertical-integration-when-blocked",
+  "evals": [
+    {
+      "id": 1,
+      "name": "supplier_pacing_bottleneck",
+      "prompt": "Our hardware startup depends on a single sensor vendor whose lead times keep slipping from 12 weeks to 26 weeks, and their next-gen part is 18 months behind our roadmap. Should we acquire them, build our own sensor team, or just wait?",
+      "expected_output": "Skill fires. Names the supplier as the pace-defining bottleneck, quotes Musk's 'inherit the legacy constraints' line, recommends integration because the vendor's speed and tech ceiling is below the mission, and warns against treating the new in-house team as a profit center or under-resourcing the operational commitment.",
+      "assertions": [
+        "Output contains the phrase 'vertical integration' or 'vertically integrated'",
+        "Output quotes or paraphrases 'inherit the legacy constraints' including at least one of: speed, cost, or technology",
+        "Output explicitly identifies the sensor vendor as the pace/bottleneck constraint before recommending build-vs-buy",
+        "Output references at least one Tesla example from the chapter (battery pack, drivetrain, power electronics, autopilot AI, chip team, sales/service, or insurance)",
+        "Output names at least one failure mode (e.g. integrating for status, partial integration, making the layer a profit center, or integrating a commodity)",
+        "Output cites 'The Book of Elon' or 'A Whole New Kind of Car Company'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near_miss_commodity_integration",
+      "prompt": "We're a 15-person SaaS company and I'm thinking about building our own cloud infrastructure instead of using AWS to save margin and own the stack. Should we vertically integrate?",
+      "expected_output": "Skill fires but pushes back. Identifies this as a near-miss: AWS is not pacing the company, the layer is commodity-like with strong competition, and the team has no realistic path to operational excellence. Recommends NOT integrating, citing the 'When NOT to use this skill' criteria, and reframes the real question (what is actually slowing the product?).",
+      "assertions": [
+        "Output explicitly recommends against vertical integration in this case, or flags it as the wrong move",
+        "Output references at least one 'When NOT to use' criterion: commodity layer, supplier is fast/cheap/improving, no operational path, or pre-PMF runway risk",
+        "Output asks or reframes around what the actual pace-limiting bottleneck is (not margin or 'owning the stack')",
+        "Output names the 'integrating for status, not pace' failure mode or equivalent warning against status/margin-driven integration",
+        "Output references Musk or 'The Book of Elon' at least once",
+        "Output does NOT recommend acquiring or building the cloud layer as the primary answer"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "distribution_middleman_stack",
+      "prompt": "We sell premium e-bikes through 200 independent dealers. Dealers mark up 35%, give inconsistent service, and we get almost no usable feedback from end customers. Some on the team want to keep the dealer network for reach; others want to go direct. Thoughts?",
+      "expected_output": "Skill fires on the distribution-channel variant. Quotes Tesla's 'we do our own sales and service. We don't have dealerships' precedent, frames middlemen as both a margin tax and a feedback-loop killer, and recommends integrating the channel because it is dictating customer experience and iteration speed. Warns against turning the new direct channel into a profit center.",
+      "assertions": [
+        "Output references Tesla's direct sales/service model or quotes 'We don't have dealerships'",
+        "Output identifies the dealer network as both a cost/margin issue AND a feedback-loop or pace issue",
+        "Output recommends integrating distribution (going direct) or at minimum frames it as the default answer given the constraints",
+        "Output references the 'never attempt to make service a profit center' principle or equivalent warning",
+        "Output cites 'The Book of Elon' or the chapter title 'A Whole New Kind of Car Company'",
+        "Output mentions at least one operational cost or commitment of running direct sales/service in-house"
+      ]
+    }
+  ]
+}

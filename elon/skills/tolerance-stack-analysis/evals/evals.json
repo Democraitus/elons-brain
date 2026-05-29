@@ -1,0 +1,47 @@
+{
+  "skill_name": "tolerance-stack-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "name": "microservices sprawl with within-spec components",
+      "prompt": "Our platform has 47 microservices. Each one hits its 99.95% availability SLO and each one is 'within spec' on latency. But the end-to-end checkout flow is at 98.2% availability and customers complain about tail latency. The team's plan is to tighten each service's SLO to 99.99%. Is that the right move?",
+      "expected_output": "Push back on tightening per-service SLOs; reframe as a tolerance-stack problem where variances multiply across services and interfaces. Recommend combining services / deleting interfaces rather than tightening parts.",
+      "assertions": [
+        "Response contains the word 'multiply' or 'multiplied' or 'compound' applied to variance/error/availability",
+        "Response references the part/service count (47 or 'fifty' or similar) as the root issue, not the per-part spec",
+        "Response recommends combining or deleting services/interfaces (not just tightening per-service SLOs)",
+        "Response contains a direct quote or clear paraphrase from Musk about parts/tolerances multiplying",
+        "Response cites 'The Book of Elon' or 'Musk' as the source of the framing",
+        "Response does NOT endorse the team's plan to tighten each service's SLO as the primary fix"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "hardware assembly Frankenstein with best-of-breed parts",
+      "prompt": "We're designing a new battery enclosure. Each subteam picked the best material for their piece: aluminum for the tray, steel for the brackets, magnesium for the lid, composite for the cover. Tolerances are all held to 0.15mm. But assembled units rattle, we're seeing galvanic corrosion at the joints, and we keep adding sealant. QA wants us to tighten tolerances to 0.10mm. Thoughts?",
+      "expected_output": "Identify this as the exact Frankenstein-of-dissimilar-metals pattern Musk warned about. Recommend combining parts (e.g., a single casting) rather than tightening tolerances. Name 'right answer to the wrong question' failure mode.",
+      "assertions": [
+        "Response uses the word 'Frankenstein' or directly quotes Musk's 'Frankenstein situation' phrase",
+        "Response references dissimilar metals / galvanic corrosion / sealant as evidence of design failure, not problems to solve",
+        "Response recommends a single casting / combined piece / deleting the joints (not tighter tolerances)",
+        "Response invokes the 'right answers to the wrong question' or 'true individually, not collectively' framing",
+        "Response cites 'The Book of Elon' or Musk and references the Model Y rear casting or '30 percent' body-shop reduction as precedent",
+        "Response does NOT recommend tightening tolerances from 0.15mm to 0.10mm as the primary fix",
+        "Response questions whether each subteam's local material choice was the right question to ask"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: genuinely independent systems",
+      "prompt": "We run three completely separate products on three separate stacks for three separate customer segments. They share no code, no data, no infrastructure. Each one has its own bugs and reliability issues. Should we combine them into one platform to reduce the tolerance stack?",
+      "expected_output": "Decline to apply tolerance-stack reasoning here. The systems are independent, do not produce a shared output, and variances do not compound. Recommend addressing per-product issues on their own terms.",
+      "assertions": [
+        "Response explicitly says this is NOT a tolerance-stack situation or that the skill does not apply",
+        "Response notes that variance only multiplies when parts feed into a shared output / single artifact / chained system",
+        "Response references the 'When NOT to use this skill' situation of independent/uncorrelated systems",
+        "Response does NOT recommend combining the three products solely on tolerance-stack grounds",
+        "Response cites 'The Book of Elon' or Musk only to explain why the framework does not apply here"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "technology-advantage-wins",
+  "evals": [
+    {
+      "id": 1,
+      "name": "small team vs incumbent with bigger sales budget",
+      "prompt": "We're a 20-person startup going after a CRM incumbent that has 5,000 salespeople and a billion-dollar marketing budget. Our board wants us to hire 30 more AEs and double our partner channel investment. How do we actually beat them?",
+      "expected_output": "Skill fires. Reframes the question away from sales/channel maneuver and toward technology delta and pace of innovation. Challenges the AE-hiring plan, surfaces that maneuver loses to tech gap when rate of change is high, and forces the user to name a concrete technology discontinuity or admit there isn't one.",
+      "assertions": [
+        "response references technology advantage, technology delta, or technology gap",
+        "response references pace of innovation or rate of innovation or rate of change",
+        "response pushes back on or questions the AE-hiring / channel-investment plan",
+        "response includes at least one direct Musk quote from the Engineering Wins Wars chapter",
+        "response cites The Book of Elon or the Engineering Wins Wars chapter",
+        "response asks the user to name a specific technology delta or discontinuity"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "R&D budget cut to extend runway (near-miss framing)",
+      "prompt": "Runway is tight. CFO is proposing we cut R&D headcount by 40% and reallocate to growth marketing for the next 12 months. The market is moving fast — new model releases every quarter from competitors. Should we do it?",
+      "expected_output": "Skill fires. Identifies this as disarming mid-war in a fast-tech regime. Flags that cutting R&D in a high-rate-of-change category trades the only variable that produces lopsided wins for tactics-theater. Recommends preserving or increasing innovation pace, finding the cut elsewhere.",
+      "assertions": [
+        "response argues against or strongly challenges the 40% R&D cut",
+        "response explicitly identifies the market as fast-moving / high rate of technology change",
+        "response references pace of innovation or rate of innovation",
+        "response includes at least one direct Musk quote from the Engineering Wins Wars chapter",
+        "response cites The Book of Elon",
+        "response frames R&D as the weapon / source of advantage rather than a cost center",
+        "response warns that a current lead decays without continued pace of innovation"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "mature commodity category (should NOT over-fire)",
+      "prompt": "We run a regional propane distribution business. Margins are thin, the product is identical to competitors, and the category hasn't changed in 40 years. How should we think about competing against the two larger regional players?",
+      "expected_output": "Skill recognizes this as a slow-tech / frozen category where the When-NOT-to-use clause applies. Either declines to apply the framework or explicitly notes that maneuver, distribution, and cost structure dominate here, and a tech-advantage frame is the wrong tool.",
+      "assertions": [
+        "response acknowledges the category is mature / slow-moving / commodity / frozen-tech",
+        "response does NOT recommend a large R&D investment as the primary strategy",
+        "response references maneuver, distribution, cost structure, or operations as the dominant axis",
+        "response either explicitly states the technology-advantage frame does not apply here OR applies it only with strong caveats about category maturity"
+      ]
+    }
+  ]
+}

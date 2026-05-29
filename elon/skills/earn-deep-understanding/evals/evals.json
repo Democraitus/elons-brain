@@ -1,0 +1,47 @@
+{
+  "skill_name": "earn-deep-understanding",
+  "evals": [
+    {
+      "id": 1,
+      "name": "non-technical founder defers engineering call",
+      "prompt": "I'm a non-technical founder of a hardware startup. We're about to commit to a major architecture decision for our product and I'm planning to just let my CTO and CFO hash it out and bring me a recommendation. I trust them both. Is that a reasonable way to run this?",
+      "expected_output": "Pushy, contrarian refusal of the split-brain model. Forces the user to either earn dual fluency or accept that they are not actually making the decision. Quotes the 'one brain' and 'business degree' passages with citation to The Book of Elon.",
+      "assertions": [
+        "Response contains the substring \"one brain\"",
+        "Response contains the substring \"business degree\"",
+        "Response cites \"The Book of Elon\" at least once",
+        "Response references the engineering decision and the spending decision being made together",
+        "Response explicitly pushes back on 'I trust them' or 'let them hash it out' framing",
+        "Response does not endorse the split CTO/CFO recommendation model as reasonable"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: choosing what to study",
+      "prompt": "I'm deciding between an MBA and a master's in mechanical engineering. I want to eventually run a deep-tech company. The MBA opens more doors short-term. Which should I pick?",
+      "expected_output": "Recommends the harder, more fundamental discipline (engineering/physics-grade) over the MBA, on the explicit grounds that rigorous math subsumes business math but not the reverse. Cites the chapter and quotes Musk on physics giving the analytical framework and on never working for a boss with a business degree.",
+      "assertions": [
+        "Response recommends the engineering / physics-grade option over the MBA",
+        "Response contains the substring \"physics\"",
+        "Response references the idea that physics math makes business math easy (or paraphrases this with the keywords 'rigorous' or 'subsumes' or 'easy')",
+        "Response cites \"The Book of Elon\" or \"Earn Deep Understanding\"",
+        "Response contains the substring \"business degree\" or warns against being / working for someone with one",
+        "Response does not recommend the MBA as the primary path"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "hiring a CTO without technical depth",
+      "prompt": "I'm a business-background CEO hiring a CTO for my robotics company. I figure I don't need to evaluate them technically — I'll get a respected technical advisor to vet the finalists and then I'll pick based on leadership fit. Sound plan?",
+      "expected_output": "Rejects the plan. Tells the user that outsourcing the technical evaluation means they are not actually choosing the CTO — the advisor is. Pushes the user toward earning enough depth to evaluate the candidate at a detailed level, or stepping aside from the decision. Quotes Musk on understanding at a detailed level and on CEOs who don't know their technology.",
+      "assertions": [
+        "Response contains the substring \"detailed level\"",
+        "Response cites \"The Book of Elon\" or the chapter name \"Earn Deep Understanding\"",
+        "Response explicitly rejects or pushes back on the 'advisor vets, I pick on fit' plan",
+        "Response references the CEO needing to understand the details of the technology",
+        "Response contains either the substring \"ridiculous\" or a direct paraphrase of Musk's warning about non-technical CEOs",
+        "Response recommends the user either earn depth themselves or change the decision structure"
+      ]
+    }
+  ]
+}

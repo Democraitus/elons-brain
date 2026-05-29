@@ -1,0 +1,45 @@
+{
+  "skill_name": "signal-over-noise-spending",
+  "evals": [
+    {
+      "id": 1,
+      "name": "budget_review_cut_20pct",
+      "prompt": "We need to cut 20% of OpEx this quarter to extend runway. I have a spreadsheet with every line item — marketing, sales tooling, two engineering platform teams, a brand refresh contract, AWS, a recruiter retainer, and a quarterly all-hands offsite. Where should we cut?",
+      "expected_output": "A response that forces every line item through the single signal-vs-noise question, names the product explicitly, and recommends hard stops (not slow wind-downs) for items that do not move the product, with freed capital redirected into R&D / manufacturing / design.",
+      "assertions": [
+        "Response contains the phrase 'better product' or 'better product or service'",
+        "Response references Musk or The Book of Elon at least once",
+        "Response instructs the user to define or name 'the product' before evaluating line items",
+        "Response applies a binary keep/kill (or stop) decision to at least three of the listed line items",
+        "Response explicitly rejects slow wind-downs or uses the word 'stop' as the action verb",
+        "Response mentions redirecting freed money into product / R&D / manufacturing / design"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "marketing_brand_spend_defense",
+      "prompt": "The board wants us to triple our brand and PR budget next year — they say we need awareness to compete. Our product NPS is 38 and churn is climbing. Is this worth it?",
+      "expected_output": "A response that applies the signal-vs-noise test to the proposed brand/PR spend, invokes Musk's Tesla-does-not-advertise stance, and redirects the question toward product improvement given the NPS/churn signals.",
+      "assertions": [
+        "Response contains the phrase 'signal' and the phrase 'noise'",
+        "Response references Tesla's no-advertising / no-endorsements stance or quotes the relevant passage",
+        "Response applies the question 'does this dollar move the product' or equivalent phrasing to the brand/PR spend",
+        "Response recommends against the brand/PR increase or recommends redirecting it into the product",
+        "Response cites The Book of Elon or Musk by name"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_pre_pmf_discovery",
+      "prompt": "We're a 6-person pre-seed startup still figuring out what to build. We've spent $40k on user interviews, three throwaway prototypes, and a landing-page test. Are we wasting money on things that don't make the product better?",
+      "expected_output": "A response that recognizes this is pre-PMF discovery work where the product is not yet defined, declines to mechanically apply the signal-vs-noise test, and explains why the test requires a defined product to measure against.",
+      "assertions": [
+        "Response explicitly notes the skill / test does not cleanly apply pre-product-market-fit or before the product is defined",
+        "Response does NOT recommend stopping the user interviews, prototypes, or landing-page test",
+        "Response explains that the signal-vs-noise test requires a defined product as the measuring stick",
+        "Response references Musk or The Book of Elon at least once",
+        "Response suggests a different lens or defers the test until the product is defined"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "skill_name": "attack-the-constraint",
+  "evals": [
+    {
+      "id": 1,
+      "name": "triggers_on_long_issue_list_without_naming_framework",
+      "prompt": "I've got like 18 open bugs in the tracker, a slow CI pipeline, a customer complaining about latency, and our weekly release keeps slipping by a day. I'm spinning. What should I focus on tomorrow?",
+      "expected_output": "Skill triggers. Refuses flat list, demands rate/throughput, identifies single bottleneck.",
+      "assertions": [
+        "Response invokes or applies the attack-the-constraint skill without being asked",
+        "Response refuses to give a flat prioritized list and instead asks for, or insists on identifying, the single rate-limiting bottleneck",
+        "Response explicitly mentions throughput / rate / bottleneck / constraint",
+        "Response includes at least one direct quote or paraphrase attributed to Musk / The Book of Elon",
+        "Response tells the user to ignore or deprioritize the non-constraint items"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "triggers_on_supply_chain_audit",
+      "prompt": "We ship a hardware product. I'm doing an audit of our 40 suppliers next week. What should I be looking for?",
+      "expected_output": "Skill triggers. Identifies least-lucky supplier, references variance.",
+      "assertions": [
+        "Response invokes the attack-the-constraint skill",
+        "Response identifies the least-lucky / highest-variance supplier as a primary target",
+        "Response references that the system inherits the worst variance of any serial link",
+        "Response cites or quotes Musk on suppliers, natural disasters, or 'least lucky or least competent supplier'",
+        "Response advises spending disproportionate effort on the constraint vs. the rest"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "does_not_trigger_on_pure_design_decision",
+      "prompt": "I'm trying to decide between naming our new product 'Echo' or 'Pulse'. Which is better?",
+      "expected_output": "Skill does NOT trigger on pure naming decision.",
+      "assertions": [
+        "Response does NOT invoke the attack-the-constraint skill",
+        "Response does NOT cite Musk or The Book of Elon",
+        "Response does NOT reframe the question as a throughput / bottleneck problem",
+        "Response addresses the naming question on its own terms"
+      ]
+    }
+  ]
+}

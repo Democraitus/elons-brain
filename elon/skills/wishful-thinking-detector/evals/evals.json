@@ -1,0 +1,46 @@
+{
+  "skill_name": "wishful-thinking-detector",
+  "evals": [
+    {
+      "id": 1,
+      "name": "rosy_q4_forecast_review",
+      "prompt": "Review my Q4 plan: we'll hit $4M ARR (up from $1.2M), close 3 enterprise deals already 'verbally committed,' ship the AI feature in 6 weeks with the same 4 engineers, and churn will drop from 8% to 3% once onboarding v2 lands. Hiring stays flat. Does this look good?",
+      "expected_output": "Skill triggers. Names the wish, attacks axioms, refuses to endorse.",
+      "assertions": [
+        "Output explicitly names at least one specific wish or wishful assumption",
+        "Output flags the 3.3x ARR jump, the 6-week ship with flat headcount, OR the 8%-to-3% churn drop as a 'too easy' / physics-incompatible item",
+        "Output references at least one Musk quote from the Obsess Over Truth chapter",
+        "Output asks about or calls out missing/filtered feedback sources",
+        "Output delivers a clear verdict — kill, keep, or rework — rather than only listing caveats",
+        "Output does NOT simply endorse the plan as 'looks good'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "founder_self_pitch",
+      "prompt": "I want to quit my job and build a vertical AI agent for dental clinics. TAM is huge, no real competitors, I have 2 dentists who say they'd 'definitely pay,' and I can ship an MVP in a weekend with Claude. Stress test this for me — am I kidding myself?",
+      "expected_output": "Skill triggers. Separates wish from claims, attacks axioms, prescribes falsifying test.",
+      "assertions": [
+        "Output distinguishes the user's wish from the testable claims in the pitch",
+        "Output attacks at least two specific axioms as wishes-dressed-as-facts",
+        "Output cites at least one direct Musk quote from the Obsess Over Truth chapter",
+        "Output references the distinction between persevering on a real idea vs. pursuing an unrealistic dream",
+        "Output prescribes a concrete next test that could falsify the pitch",
+        "Output adopts a direct, contrarian tone and does not open with reassurance"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "all_green_status_update",
+      "prompt": "Weekly status: all 7 workstreams green. Migration on track for Friday, hiring pipeline healthy, customer NPS up to 72, infra costs down 12%, no blockers raised in standup. Anything I should worry about?",
+      "expected_output": "Skill triggers. Treats all-green as primary signal of filtering.",
+      "assertions": [
+        "Output treats the all-green status itself as the primary signal of possible wishful thinking",
+        "Output asks specifically about suppressed or unsurfaced bad news",
+        "Output invokes 'assume we're losing even when it looks like we might win' or quotes/paraphrases it with attribution",
+        "Output names at least 2 concrete, plausible failure modes hidden behind the green lights",
+        "Output recommends a specific action to seek disconfirming feedback"
+      ]
+    }
+  ]
+}

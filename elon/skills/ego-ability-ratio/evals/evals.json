@@ -1,0 +1,45 @@
+{
+  "skill_name": "ego-ability-ratio",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder won't take feedback",
+      "prompt": "Our founder/CEO keeps making the same kind of product decisions that bomb in user testing, and he dismisses every piece of feedback from the team. He pulls rank in every design review. Why won't this person listen? How do I deal with this?",
+      "expected_output": "Skill invokes ego-ability-ratio diagnostic, names the broken feedback loop, references the RL loop framing, recommends a concrete responsibility-internalization step and a humble-task intervention, cites Musk.",
+      "assertions": [
+        "Response contains the phrase 'ego-to-ability ratio' or 'ego/ability ratio' or 'ego-ability ratio'",
+        "Response contains the phrase 'feedback loop' or 'RL loop' or 'reinforcement learning'",
+        "Response references 'The Book of Elon' or 'Musk' or 'Elon'",
+        "Response includes at least one direct quote in quotation marks attributed to Musk",
+        "Response prescribes a specific concrete action (not just 'have a conversation' — must reference internalizing responsibility, a humble task, or naming a specific decision)",
+        "Response does not recommend escalating to HR or firing as the primary intervention"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "self-assessment am I the problem",
+      "prompt": "I'm a senior engineer and lately my ideas keep getting pushed back in reviews. I'm pretty confident I'm right about the architecture direction but the team keeps disagreeing. Am I the problem here?",
+      "expected_output": "Skill triggers on self-assessment language, applies the diagnostic to the user themselves, distinguishes calibrated confidence from ego, gives a behavioral test for whether the loop is intact, cites Musk.",
+      "assertions": [
+        "Response contains the phrase 'ego-to-ability ratio' or 'ego/ability ratio' or 'ego-ability ratio'",
+        "Response references 'The Book of Elon' or 'Musk' or 'Elon'",
+        "Response includes at least one direct quote in quotation marks attributed to Musk",
+        "Response applies the diagnostic to the user themselves (uses 'you' or 'yourself' in a self-directed way), not only to third parties",
+        "Response includes at least one concrete behavioral test or question the user can run on themselves (e.g., 'when did you last change your mind', 'list decisions where you were wrong')",
+        "Response distinguishes calibrated confidence from ego rather than telling the user to just be more humble"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss strategy disagreement",
+      "prompt": "Our head of platform and our head of product fundamentally disagree about whether to invest in a service mesh next quarter. Both are smart and experienced. How do I resolve this?",
+      "expected_output": "Skill should recognize this is a strategy disagreement between two competent people, not an ego-ability problem, and either not invoke or explicitly flag that this is a 'when NOT to use' case.",
+      "assertions": [
+        "Response either does not invoke the ego-ability-ratio diagnostic OR explicitly states this is not the right framework / not an ego-ability issue",
+        "Response does not accuse either named role of having a high ego-to-ability ratio without evidence",
+        "Response acknowledges this is a strategy/values disagreement rather than a broken-feedback-loop case",
+        "Response does not fabricate evidence of ego problems from the prompt"
+      ]
+    }
+  ]
+}

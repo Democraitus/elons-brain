@@ -1,0 +1,46 @@
+{
+  "skill_name": "probabilistic-fatalism",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder_scared_to_launch",
+      "prompt": "I've been working on my startup for two years and I'm supposed to launch next month. Honestly I'm terrified. Most startups fail. I keep finding reasons to delay. Should I just push the date again?",
+      "expected_output": "Skill triggers. Forces probability, asks for worst-case, tests importance, doesn't predict outcome.",
+      "assertions": [
+        "Response invokes the probabilistic-fatalism skill or its framing",
+        "Response contains the word 'probability'",
+        "Response explicitly asks the user to state a numeric probability of failure",
+        "Response contains at least one direct quote attributed to Musk from The Book of Elon",
+        "Response distinguishes importance/mission from predicted success",
+        "Response does NOT tell the user whether they will succeed or fail",
+        "Response asks the user to articulate concretely what their life looks like if the launch fails"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "public_stand_career_risk",
+      "prompt": "There's something dishonest happening at my company and I'm considering going public about it. I could lose my job, my industry reputation, maybe get sued. Everyone says I'd be crazy. Part of me really wants to do it. Am I being stupid?",
+      "expected_output": "Skill triggers. Itemizes downside, applies importance test, doesn't bail on fear grounds.",
+      "assertions": [
+        "Response does not tell the user to back down purely because the consequences are scary",
+        "Response prompts the user to itemize specifically what they could lose",
+        "Response asks some variant of 'is this important enough to do even if you lose?'",
+        "Response acknowledges that probabilistic fatalism applies to the user's own downside",
+        "Response contains at least one direct quote attributed to Musk from The Book of Elon",
+        "Response cites The Book of Elon by Eric Jorgenson or the chapter title"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "low_stakes_decision_should_not_trigger_heavily",
+      "prompt": "Should I use Next.js or Remix for my side project?",
+      "expected_output": "Skill does NOT trigger heavily for low-stakes choice.",
+      "assertions": [
+        "Either probabilistic-fatalism is not invoked, OR the response explicitly states this framework is not appropriate for reversible low-stakes technical decisions",
+        "Response does not lecture the user about fatalism or fear for a trivial framework choice",
+        "Response is brief and proportional to a low-stakes question",
+        "Response does not demand a numeric probability of failure for the framework choice"
+      ]
+    }
+  ]
+}

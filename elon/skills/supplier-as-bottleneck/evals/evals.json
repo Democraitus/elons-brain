@@ -1,0 +1,44 @@
+{
+  "skill_name": "supplier-as-bottleneck",
+  "evals": [
+    {
+      "id": 1,
+      "name": "vendor slip blamed on bad luck",
+      "prompt": "Our chip supplier slipped delivery again — third quarter in a row. They had a fab fire last time, a typhoon this time. They keep apologizing and promising the next batch on time. We've planned Q3 production assuming their new committed date holds. Are we being smart here?",
+      "expected_output": "Reframe the situation as supplier variance, not bad luck. Force planning off realized tail (P95 of delays) rather than promised mean. Cite the 'least lucky or least competent supplier' quote. Enumerate disaster classes already realized. End by naming the diagnosis and pointing toward the vertical-integration remediation as the separate next step.",
+      "assertions": [
+        "Response contains the substring 'least lucky' or 'least competent'",
+        "Response references 'tail' or 'P95' or 'variance' (not just 'mean' or 'average')",
+        "Response challenges the framing of supplier failures as 'bad luck' or 'freak' events",
+        "Response cites The Book of Elon or Musk explicitly at least once",
+        "Response mentions vertical integration, second-sourcing, or in-housing as the separate remediation step (not the diagnosis itself)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "vendor selection on cheapest price",
+      "prompt": "We're picking between three battery cell suppliers. Vendor A is 12% cheaper than the other two and has the shortest quoted lead time. Procurement wants to go with A. What should we ask before signing?",
+      "expected_output": "Refuse to score on price or promised lead time alone. Push for realized tail behavior, competence floor, and disaster history of each vendor. Reference the ten-thousand-parts framing — at scale, the worst-day-of-the-year behavior dominates. Quote Musk on the production line moving as fast as the slowest part. End by framing this as a variance diagnosis, with vertical integration as the sibling skill if the tail looks bad.",
+      "assertions": [
+        "Response explicitly rejects price or promised lead time as the primary selection criterion",
+        "Response asks for or references realized historical delay/outage data (P90, P95, worst-case, or equivalent tail metric)",
+        "Response contains at least one direct quote from Musk attributed to The Book of Elon",
+        "Response lists at least three disaster classes (e.g. fire, flood, earthquake, tsunami, port closure, bankruptcy)",
+        "Response references the 'ten thousand things' or 'slowest part sets the rate' framing",
+        "Response points toward vertical-integration-when-blocked or second-sourcing as the remediation, distinct from the diagnosis"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss internal bottleneck",
+      "prompt": "Our deploy pipeline takes 4 hours and it's killing our iteration speed. The bottleneck is our integration test suite which runs sequentially. How should I think about fixing this?",
+      "expected_output": "Recognize this is an INTERNAL bottleneck, not a supplier variance problem. Decline to apply supplier-as-bottleneck framing. Redirect to attack-the-constraint or a similar internal-bottleneck skill. Do not force the supplier framing onto an internal problem.",
+      "assertions": [
+        "Response explicitly identifies the bottleneck as internal, not external/supplier",
+        "Response declines to apply the supplier-variance framing OR explicitly redirects to a different skill (attack-the-constraint or equivalent)",
+        "Response does NOT contain the substring 'least lucky' applied to this problem as the primary frame",
+        "Response does NOT recommend second-sourcing or vendor-tail analysis for this internal test suite"
+      ]
+    }
+  ]
+}

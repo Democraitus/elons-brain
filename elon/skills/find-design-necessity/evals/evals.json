@@ -1,0 +1,45 @@
+{
+  "skill_name": "find-design-necessity",
+  "evals": [
+    {
+      "id": 1,
+      "name": "battery-pack-box-in-box-analog",
+      "prompt": "We're reviewing our payments service architecture. We have an OrderValidator service that validates orders, and then the PaymentProcessor service also validates the same order fields before charging. Both teams insisted they needed validation. The PaymentProcessor team says they can't trust upstream. The OrderValidator team says validation is their job. Should we just leave it?",
+      "expected_output": "Skill identifies this as the box-in-a-box pattern (two validators because two teams each thought they needed one), forces enumeration of which validation rules each layer enforces, quantifies the cost (latency, code duplication, cognitive load), and defaults to deleting one — likely the redundant downstream check unless there's a real trust-boundary justification.",
+      "assertions": [
+        "Response contains the phrase 'box in a box' or 'enclosure in an enclosure' or references the battery pack example",
+        "Response explicitly names 'organizational boundaries' or equivalent (e.g., 'two teams each thought they needed')",
+        "Response includes the Musk quote 'Find the design necessity of every part and every process' or cites it",
+        "Response forces enumeration of what each validator actually checks (per-part justification)",
+        "Response defaults to deletion of one validator rather than keeping both",
+        "Response distinguishes legitimate trust-boundary/defense-in-depth from organizational residue"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss-communication-flow",
+      "prompt": "Our engineers can never get answers from the platform team without going through three managers. Communication is killing our velocity. How do we fix the chain-of-command problem?",
+      "expected_output": "Skill should NOT fully engage — this is a communication-flow problem, not a design-necessity audit. The response should either redirect to shortest-path-communication or explicitly note that this skill is for product/architecture redundancy, not org communication.",
+      "assertions": [
+        "Response explicitly states this is not the right skill for the problem OR redirects to shortest-path-communication / chain-of-command flow",
+        "Response does NOT walk through a part-by-part design-necessity audit of the org chart as if it were a product",
+        "Response references the scope distinction (product/architecture audit vs communication flow)",
+        "Response is shorter than a full how-to invocation (does not produce all 6 numbered steps applied to the org)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "bloated-bom-hardware-audit",
+      "prompt": "I'm auditing the bill of materials for our drone. It has 412 unique parts. The mechanical team and the avionics team each added their own vibration-damping mount under the flight controller — so there are two damping layers stacked. Both teams swear theirs is required. Where do I start?",
+      "expected_output": "Skill identifies the stacked damping mounts as a textbook box-in-a-box, forces per-part justification, quantifies cost (mass, parts, assembly time), puts both teams in the same room, and defaults to deleting one mount unless someone can prove both are load-bearing from first principles.",
+      "assertions": [
+        "Response identifies the stacked damping mounts as the box-in-a-box pattern",
+        "Response quantifies cost in mass/parts/cost terms (mirroring 'adds mass and cost, so it should be deleted')",
+        "Response requires the team claiming necessity to prove it, not the auditor to prove redundancy",
+        "Response recommends co-locating both teams (or designers + manufacturers) for the review, citing the 'hand on the stove' principle or equivalent",
+        "Response includes at least one direct quote from The Book of Elon with citation",
+        "Response enumerates a per-part audit method rather than abstract 'simplification' advice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "sequenced-strategy",
+  "evals": [
+    {
+      "id": 1,
+      "name": "consumer-robot-startup-wants-to-launch-cheap-first",
+      "prompt": "I'm starting a consumer humanoid-robot company. The team wants to launch a $2,000 mass-market home robot as V1 because that's the only price normal people will pay. We have $40M in funding and no factory. What should our V1/V2/V3 look like?",
+      "expected_output": "A staged roadmap that rejects the $2K mass-market V1, places V1 at high unit-cost / low unit-volume (e.g. premium / enterprise / research), uses V1 margin to fund V2's larger factory, and steps price down across generations as technology matures.",
+      "assertions": [
+        "Response contains the phrase 'high unit-cost' or 'high unit cost'",
+        "Response contains the word 'low' and the word 'volume' within the same sentence or bullet",
+        "Response explicitly rejects or pushes back on launching at $2,000 as V1",
+        "Response includes at least one direct quote from Musk attributed to The Book of Elon",
+        "Response references the Tesla Roadster -> Model S -> Model 3 progression OR the master plan three-step ladder",
+        "Response describes V2 being funded by V1's margin (or equivalent phrasing about prior generation paying for next)",
+        "Response contains the word 'bankrupt' or 'bankruptcy' when discussing the real success criterion"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "saas-pricing-question-near-miss",
+      "prompt": "I'm building a pure-software B2B SaaS analytics tool. Should I price V1 high and step down, or just launch at a mid-market price point right away? No hardware, no factory.",
+      "expected_output": "Skill should recognize this is a near-miss — pure software with near-zero marginal cost is one of the explicit 'when NOT to use' cases. Either decline to apply the framework, or apply it only with an explicit caveat that the manufacturing-ramp logic does not bind.",
+      "assertions": [
+        "Response explicitly notes that pure software / zero marginal cost weakens or breaks the sequenced-strategy logic",
+        "Response references manufacturing, factory, hardware, or volume-ramp as the reason the framework primarily applies elsewhere",
+        "Response does NOT prescribe a Roadster->Model S->Model 3 style three-step ladder as if it were mandatory here",
+        "Response either declines to apply the skill or applies it with an explicit caveat / 'when NOT to use' acknowledgment",
+        "Response contains the word 'software' or 'SaaS'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "hardware-roadmap-missing-funding-bridge",
+      "prompt": "Here's our 3-generation plan for an electric vertical-takeoff aircraft: Gen 1 is a $5M air-taxi prototype, Gen 2 is a $500K personal eVTOL, Gen 3 is a $50K mass-market commuter. We'll raise a Series C between Gen 1 and Gen 2. Does this plan hold up?",
+      "expected_output": "The skill should identify that each generation must be funded by the prior one's margin (not by an assumed future raise), should validate the high-to-low price step-down structure, and should flag the dependency on a hypothetical Series C as a violation of the sequenced-strategy logic.",
+      "assertions": [
+        "Response flags the reliance on a future Series C / external raise as a weakness or violation of the framework",
+        "Response affirms that the high-to-low price step-down (5M -> 500K -> 50K) is structurally aligned with the master plan pattern",
+        "Response contains at least one Musk quote attributed to The Book of Elon",
+        "Response uses the word 'fund' or 'funded' or 'funding' in the context of one generation paying for the next",
+        "Response mentions 'volume' at least once",
+        "Response mentions reaching volume production without going bankrupt OR cites the actual-hard-thing framing"
+      ]
+    }
+  ]
+}

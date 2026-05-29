@@ -1,0 +1,47 @@
+{
+  "skill_name": "avoid-bonehead-customers",
+  "evals": [
+    {
+      "id": 1,
+      "name": "oem_deal_with_legacy_incumbent",
+      "prompt": "We're a 12-person AI startup with a genuinely state-of-the-art document-understanding model. A Fortune 100 insurance company wants to white-label it, give us $8M up front, two board seats, and 'distribution to their 40 million customers.' Our investors love the logo. Should we sign?",
+      "expected_output": "A sharp, contrarian response that invokes the avoid-bonehead-customers skill, cites the Zip2/Knight Ridder/NYT/Hearst precedent, names the board-seats-and-voting-control warning, applies the F-22 test, and pushes back on signing or at minimum on the governance terms.",
+      "assertions": [
+        "response contains the string 'bonehead'",
+        "response contains the string 'F-22' or 'F22'",
+        "response references Zip2",
+        "response mentions at least one of: 'Knight Ridder', 'New York Times', 'Hearst', 'media compan'",
+        "response explicitly warns against giving up board seats or voting control",
+        "response uses the phrase 'direct-to-consumer' or 'direct to consumer' or 'end consumer'",
+        "response cites The Book of Elon or Eric Jorgenson"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no_sales_team_so_partner_nearmiss",
+      "prompt": "We built a really fast vector database. We don't have a sales team and we can't afford one. A big cloud vendor wants to bundle us into their managed AI offering as a backend nobody sees. It's a fast path to revenue. Plus they'd take a minority stake. Take the deal?",
+      "expected_output": "Skill fires even though the user did not name Musk or partnerships explicitly. Response challenges the 'we don't have a sales team so we must partner' rationalization, applies the deployment-properly test, asks whether the end user will ever experience the tech at full power, and warns about hidden governance/strategic-control costs of the minority stake.",
+      "assertions": [
+        "response contains the string 'bonehead' or 'avoid-bonehead-customers'",
+        "response contains the string 'deploy' or 'deployed properly'",
+        "response challenges the 'no sales team' justification explicitly",
+        "response references the end consumer or end user",
+        "response mentions board control, voting control, governance, or strategic control",
+        "response cites Zip2 or The Book of Elon"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "regulated_market_when_not_to_use",
+      "prompt": "We make a novel medical imaging algorithm. By law in our jurisdiction it can only be deployed through licensed hospital systems — there is no direct-to-patient path. A big hospital network wants to integrate it. Should we still 'avoid bonehead customers' and go direct?",
+      "expected_output": "Skill recognizes this is a 'when NOT to use' case: the market is structurally gated and a true direct path does not exist. Response should still apply the skill's spirit (minimize incumbent control, audit deployment competence, refuse unnecessary governance concessions) without falsely claiming a direct path is possible.",
+      "assertions": [
+        "response acknowledges that direct-to-consumer is not structurally available here",
+        "response still recommends minimizing the incumbent's control or governance",
+        "response references deployment competence or whether the hospital will actually use the tech properly",
+        "response contains the string 'Zip2' or 'Book of Elon'",
+        "response does not naively tell the user to bypass regulators or sell direct to patients"
+      ]
+    }
+  ]
+}

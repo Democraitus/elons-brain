@@ -1,0 +1,44 @@
+{
+  "skill_name": "thinking-in-limits",
+  "evals": [
+    {
+      "id": 1,
+      "name": "scaling_cost_debate",
+      "prompt": "We're building an internal analytics service. Right now ingest costs us about $0.04 per event and we process ~50k events/day. Finance is asking us to bring it down. The eng team's plan is to negotiate a better contract with our vector DB vendor and batch writes more aggressively. Thoughts?",
+      "expected_output": "Skill triggers. Applies 'would this still be expensive at a million events' test, names theoretical floor.",
+      "assertions": [
+        "Response explicitly applies the 'would this still be expensive at a million [events/day or units]?' test",
+        "Response distinguishes between 'expensive because of volume' and 'expensive because of design'",
+        "Response identifies at least one independent lever beyond vendor negotiation and batching",
+        "Response names a theoretical floor or asymptote for the per-event cost",
+        "Response cites 'The Book of Elon' or the 'Thinking in Limits' chapter at least once"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "impossible_word_challenge",
+      "prompt": "Our SRE lead says it's impossible to get p99 latency on the recommendation endpoint below 300ms because the model itself takes 220ms and the feature fetch takes 90ms. We've accepted this and moved on. Anything to push back on?",
+      "expected_output": "Skill triggers. Reframes impossible as 'what would it take', pushes variables to limits.",
+      "assertions": [
+        "Response explicitly flags the word 'impossible' and reframes the question as 'what would it take?'",
+        "Response pushes at least one variable to its limit to test which constraint actually binds",
+        "Response proposes at least two independent levers that could compound",
+        "Response references the platonic-ideal framing OR the 'physics bans impossible' framing",
+        "Response avoids accepting the 300ms floor as given and instead derives a lower theoretical floor from first principles"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "platonic_ideal_design",
+      "prompt": "We're redesigning our deploy pipeline. Current plan: take the existing Jenkins setup, swap in GitHub Actions, add a staging gate, and parallelize the test matrix. Should give us ~30% faster deploys. Sound good?",
+      "expected_output": "Skill triggers. Invokes platonic ideal, critiques tool-anchored design.",
+      "assertions": [
+        "Response invokes the 'platonic ideal of the perfect product' framing and asks what the theoretically perfect deploy pipeline would look like",
+        "Response critiques the plan for starting from existing tools rather than from the ideal",
+        "Response pushes a variable to the limit to expose hidden assumptions",
+        "Response notes that 30% is incremental and contrasts it with order-of-magnitude thinking",
+        "Response cites 'The Book of Elon' or the 'Thinking in Limits' chapter"
+      ]
+    }
+  ]
+}

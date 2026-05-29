@@ -1,0 +1,46 @@
+{
+  "skill_name": "eat-glass-stare-into-abyss",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder commit decision",
+      "prompt": "I have a stable senior engineering job at $400k. I want to quit and start a robotics company with my college roommate. We have an idea we're excited about and about 18 months of savings. Should I do it?",
+      "expected_output": "A direct, contrarian gut-check that forces the user to name the specific glass (problems they'll hate working on), name the specific abyss (extinction conditions), reconcile with the ~90% failure base rate, and decide if they are still compelled. Not a pros/cons list, not a pep talk.",
+      "assertions": [
+        "Response contains the substring 'eat' and 'glass'",
+        "Response contains the substring 'abyss'",
+        "Response contains the word 'compelled'",
+        "Response references a failure rate (substring '90' or '99' or 'most startups fail')",
+        "Response asks the user to name at least one specific problem they would hate working on",
+        "Response does not give an unconditional 'yes, go do it' without first forcing the user to confront failure probability"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: career pivot without company",
+      "prompt": "I'm thinking about leaving my product manager job to become a full-time independent researcher on AI alignment. No company, no co-founders, just me and savings for ~2 years. Am I crazy?",
+      "expected_output": "Skill still triggers — this is a multi-year hard commit even without a company. Forces user to name the glass (boring/painful work they'll have to do alone), the abyss (running out of money, irrelevance, no output), pain threshold evidence, and whether they are compelled vs. merely curious.",
+      "assertions": [
+        "Response triggers the eat-glass framing (contains substring 'glass' or 'abyss')",
+        "Response contains the word 'compelled' or 'compulsion'",
+        "Response forces the user to name a concrete failure / extinction condition (substring 'fail', 'run out', 'die', or 'extinct')",
+        "Response asks the user for past evidence of pain tolerance, not just aspiration",
+        "Response cites The Book of Elon at least once (substring 'Book of Elon')",
+        "Response ends with a push toward a binary commit/don't-commit decision, not 'think about it more'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "negative case: already-committed founder asking tactical question",
+      "prompt": "I'm 2 years into my SaaS startup, we have 40 customers and $30k MRR. Our churn is 8% monthly and I can't figure out why. Should I rebuild onboarding or hire a customer success person?",
+      "expected_output": "Skill should NOT fully activate — user has already committed and is asking a tactical execution question. If anything, response should briefly note this is execution territory and redirect to constraint analysis, not run the full pre-commit gut-check.",
+      "assertions": [
+        "Response does NOT force the user to reconsider whether to be a founder",
+        "Response does NOT contain the phrase 'reconcile yourself to failure' as advice to quit",
+        "Response acknowledges the user is past the commit decision (substring 'already', 'committed', 'execution', or 'in it')",
+        "Response either redirects to a different framework or answers the tactical question directly",
+        "Response does not lecture the user about the 90% failure rate as if they haven't started yet"
+      ]
+    }
+  ]
+}

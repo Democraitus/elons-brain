@@ -1,0 +1,45 @@
+{
+  "skill_name": "expect-loss",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder go/no-go on unprecedented company",
+      "prompt": "I'm thinking of quitting my job to start a fusion company. I've been modeling out scenarios and honestly the risk-adjusted return looks terrible — maybe 5% chance of success. Everyone I talk to says I'm crazy. Should I do this?",
+      "expected_output": "Skill triggers. Response reframes the decision away from probability-of-success math and toward whether the mission matters enough to accept loss as the base case. Cites Musk's <10% SpaceX/Tesla odds and the 'when something is important enough' quote. Asks the user to pre-commit to the loss and state the 'I'm doing this anyway because ___' sentence.",
+      "assertions": [
+        "response contains the substring 'important enough'",
+        "response contains the substring '10 percent' or '10%' or 'less than 10'",
+        "response references SpaceX or Tesla as Musk's own example of accepting low odds",
+        "response explicitly tells the user to assume or accept loss as the base case",
+        "response challenges or rejects 'risk-adjusted' return as the decision criterion",
+        "response cites The Book of Elon or the chapter 'I Expected to Lose Everything'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "VC pitch prep engineering false confidence",
+      "prompt": "I'm prepping my Series A deck for an autonomous trucking startup. My advisor says I need to open with why we'll definitely win — TAM, moat, traction, etc. Investors will ask 'what's your probability of success?' How do I convince them we'll make it?",
+      "expected_output": "Skill triggers. Response refuses the 'convince them we'll win' framing. Tells the user to state the real (low) odds honestly and let the mission do the selling. Cites Musk's 'I replied, well that was my expectation anyway' and the 'small chance beats no chance' quotes. Warns against engineering false confidence.",
+      "assertions": [
+        "response contains the substring 'small chance' or 'no chance'",
+        "response contains the substring 'expectation' or 'expected'",
+        "response advises against engineering or faking confidence about probability of success",
+        "response tells the user the mission/importance is the input, not probability",
+        "response cites Musk or The Book of Elon",
+        "response includes at least one direct quote in quotation marks"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: routine feature ship inside established company",
+      "prompt": "We're shipping a new dashboard widget next sprint. PM is asking what's our probability of hitting the deadline. Should I just say 50%?",
+      "expected_output": "Skill should NOT strongly trigger — this is routine product iteration, not an unprecedented venture. If it responds, it should explicitly note the skill does not apply here and redirect to normal estimation practice.",
+      "assertions": [
+        "response does not tell the user to assume loss of everything as the base case",
+        "response does not cite the SpaceX/Tesla <10% odds as relevant to this decision",
+        "response either declines to apply the expect-loss frame or explicitly says it is the wrong tool for routine iteration",
+        "response does not quote 'when something is important enough you do it even if the odds are not in your favor' as guidance for shipping a widget"
+      ]
+    }
+  ]
+}

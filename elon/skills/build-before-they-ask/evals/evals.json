@@ -1,0 +1,45 @@
+{
+  "skill_name": "build-before-they-ask",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder_killing_radical_bet_after_negative_survey",
+      "prompt": "We're building a neural-interface dev kit for hobbyists. We ran a 400-person survey and 92% said they'd never buy one. My cofounder wants to kill the project. Should we?",
+      "expected_output": "Skill fires. Response classifies the product as radical (not incremental), rejects the survey as null-vocabulary signal rather than null-demand signal, cites the 1948 TV survey (96% said no) and/or Musk hearing 'zero times' that anyone wanted an electric car, and pushes the user toward shipping a prototype to generate real evidence instead of running more interviews.",
+      "assertions": [
+        "Response contains the substring 'radical' or 'radically new'",
+        "Response references the 1948 TV survey OR the '96 percent' figure OR the Tesla 'zero times' anecdote",
+        "Response contains a direct quote from Musk attributed to The Book of Elon",
+        "Response explicitly recommends against killing the project on survey signal alone",
+        "Response recommends shipping, prototyping, preorder, alpha, or in-market evidence as the next step",
+        "Response distinguishes 'no vocabulary' or 'not in their scope' from 'no demand'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near_miss_incremental_saas_feature",
+      "prompt": "We're adding a bulk-export button to our existing B2B analytics SaaS. We surveyed 50 customers and only 8% said they'd use it. Should we still ship it?",
+      "expected_output": "Skill should NOT fire as a license to ignore the survey. Response recognizes this is an incremental feature on a product users already understand, so customer-stated preference is valid signal. Response explicitly says this is the wrong situation for the build-before-they-ask frame, or notes the skill's 'When NOT to use' carve-out for incremental products.",
+      "assertions": [
+        "Response contains the substring 'incremental' OR explicitly states the product is not radically new",
+        "Response does NOT recommend ignoring the survey result",
+        "Response explicitly notes that stated preferences ARE valid signal for incremental / already-understood products",
+        "Response references the When-NOT-to-use carve-out OR equivalent guardrail language",
+        "Response does NOT cite the 1948 TV survey as a reason to ship this feature"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "founder_doubt_no_one_believes_yet",
+      "prompt": "I'm starting a fusion-powered desalination company. Every investor meeting ends with 'no one is asking for this' and 'come back when you have design partners.' I'm losing my nerve. What do I do?",
+      "expected_output": "Skill fires. Response names 'no one is asking for this' as the expected default state of a radical product, not a verdict on it. Cites Musk's 'if you need encouragement, don't start a company' and the 'evidence will build over time' passage. Pushes user toward shipping a demonstrable milestone (prototype, pilot, first kilo of fresh water) rather than waiting for belief.",
+      "assertions": [
+        "Response contains the substring 'encouragement' AND quotes 'If you need encouragement, don't start a company'",
+        "Response contains a direct quote about evidence building over time OR 'More and more people will start to believe'",
+        "Response attributes at least one quote to The Book of Elon or Elon Musk",
+        "Response explicitly reframes 'no one is asking' as expected baseline for radical products, not as a kill signal",
+        "Response recommends a concrete shipped/demonstrable milestone as the path to investor belief"
+      ]
+    }
+  ]
+}

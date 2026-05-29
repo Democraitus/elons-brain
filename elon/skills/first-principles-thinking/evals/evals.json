@@ -1,0 +1,50 @@
+{
+  "skill_name": "first-principles-thinking",
+  "evals": [
+    {
+      "id": 1,
+      "name": "battery-style cost anchoring",
+      "prompt": "We want to build a custom inference appliance but the GPU vendors quote us $40K per unit and that's just what high-end accelerators cost. Is it even worth pursuing or should we just rent cloud GPUs like everyone else?",
+      "expected_output": "Skill triggers. Response refuses the vendor price as axiomatic, enumerates raw inputs (silicon, HBM, PCB, cooling, packaging), computes a magic-wand floor, computes the Idiot Index ratio, explicitly contrasts the analogy answer ('rent like everyone else') with the first-principles answer, and separates physical impossibility from engineering expense.",
+      "assertions": [
+        "Response contains the phrase 'first principles' or 'first-principles'",
+        "Response contains the phrase 'magic wand' or 'magic-wand'",
+        "Response contains the phrase 'Idiot Index' or 'idiot index'",
+        "Response explicitly enumerates at least 3 raw material or component inputs of the appliance",
+        "Response explicitly identifies the $40K vendor price as reasoning by analogy and rejects it as the axiomatic base",
+        "Response cites The Book of Elon or Musk at least once",
+        "Response distinguishes 'possible' (physics) from 'currently expensive' (engineering)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "architecture-by-precedent near-miss",
+      "prompt": "Every serious data platform uses Kafka plus a Spark cluster plus a separate OLAP store. We're a 4-person team and the bill is killing us, but that's the industry standard. Should we just suck it up?",
+      "expected_output": "Skill triggers despite no mention of Musk or cost-per-kWh framing. Response treats 'industry standard' as an analogy answer, asks what the data pipeline is actually made of at the axiomatic level (bytes/sec, query latency, retention), computes a magic-wand floor for what the workload should cost, and offers a counterintuitive alternative architecture grounded in the axioms rather than precedent.",
+      "assertions": [
+        "Response contains the phrase 'first principles' or 'first-principles'",
+        "Response explicitly calls out 'industry standard' or 'it's always been done this way' or 'reasoning by analogy' as the failure mode",
+        "Response asks for or estimates at least 2 axiomatic quantities of the actual workload (e.g., bytes/sec, events/day, query latency, retention window, concurrent users)",
+        "Response computes or references a magic-wand / floor cost for the workload",
+        "Response proposes at least one architecture alternative that diverges from the Kafka+Spark+OLAP default and justifies it from the axioms, not from another company's stack",
+        "Response cites The Book of Elon or Musk at least once",
+        "Response does NOT simply recommend a cheaper managed vendor as the primary answer"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "feasibility / ambition calibration",
+      "prompt": "I want our search latency p99 to drop from 800ms to 50ms. My staff engineer says that's unrealistic for our stack. Am I being delusional?",
+      "expected_output": "Skill triggers on 'is this even possible' / ambition calibration. Response separates physics-floor (speed of light, minimum compute per query, network RTT) from current engineering waste, computes the magic-wand latency floor for one query, derives the Idiot Index between 800ms and that floor, and gives a calibrated verdict on whether 50ms is impossible, hard, or just unfamiliar.",
+      "assertions": [
+        "Response contains the phrase 'first principles' or 'first-principles'",
+        "Response identifies at least 2 axiomatic latency contributors (e.g., network RTT, disk seek, minimum compute, speed-of-light distance)",
+        "Response computes or estimates a magic-wand / theoretical-floor latency number in milliseconds or microseconds",
+        "Response explicitly frames the 800ms vs floor ratio as an Idiot Index or equivalent waste ratio",
+        "Response gives a calibrated verdict (possible / impossible / hard) grounded in the physics floor, not in 'what other companies achieve'",
+        "Response cites The Book of Elon or Musk at least once",
+        "Response explicitly rejects 'unrealistic for our stack' as an authority-based / analogy argument"
+      ]
+    }
+  ]
+}

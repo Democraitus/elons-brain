@@ -1,0 +1,46 @@
+{
+  "skill_name": "single-optimization-metric",
+  "evals": [
+    {
+      "id": 1,
+      "name": "OKR sprawl",
+      "prompt": "I'm writing OKRs for next quarter for my 12-person platform team. I have six candidate top-level objectives: ship the new auth system, hit 99.95% uptime, reduce p95 latency by 30%, grow internal API adoption, cut cloud spend 20%, and complete the migration off the legacy queue. They all feel important. How should I structure this?",
+      "expected_output": "Push back on six co-equal objectives, force the user to name one ungameable metric, demote the rest to constraints/floors, and cite Musk's cost-per-ton principle.",
+      "assertions": [
+        "Response contains the phrase 'cost per ton' OR 'can't cheat' OR 'cannot cheat'",
+        "Response explicitly says some form of 'pick one' or 'one metric' or 'one number'",
+        "Response references demoting other metrics to constraints, floors, or guardrails",
+        "Response cites The Book of Elon or the 'Optimizing for Mass to Mars' chapter",
+        "Response challenges or rejects having multiple co-equal top objectives",
+        "Response includes at least one direct Musk quote (text inside quotation marks attributed to Musk or the book)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Activity-as-outcome dashboard",
+      "prompt": "Our exec dashboard tracks weekly launches shipped, PRs merged, demos given, and tickets closed. The CEO keeps asking why none of this is translating into revenue. What metrics should we add to the dashboard?",
+      "expected_output": "Reject the framing of adding more metrics. Identify all listed metrics as activity not outcome. Force the user to name one useful-output metric, in the spirit of 'useful payload to orbit' not 'launches per year'.",
+      "assertions": [
+        "Response contains a reference to 'useful payload' OR 'useful output' OR Musk's distinction between launches per year and payload per year",
+        "Response identifies the listed metrics (launches, PRs, demos, tickets) as activity or input rather than outcome",
+        "Response refuses or pushes back on the user's request to add more metrics",
+        "Response asks the user to name or define one outcome metric",
+        "Response cites The Book of Elon or the 'Optimizing for Mass to Mars' chapter",
+        "Response includes at least one direct Musk quote (text inside quotation marks attributed to Musk or the book)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Two co-equal goals",
+      "prompt": "Leadership told my team our two top goals this year are 'growth' and 'profitability'. We're supposed to optimize both equally. How do I plan around this?",
+      "expected_output": "Call out that two top metrics is zero top metrics. Force a choice: one as the metric, the other as a constraint floor. Reference Musk's single-metric discipline.",
+      "assertions": [
+        "Response explicitly states that two co-equal top metrics is a failure mode (e.g. 'two top metrics is zero top metrics' or equivalent)",
+        "Response recommends picking one as the primary metric and the other as a constraint or floor",
+        "Response cites The Book of Elon or the 'Optimizing for Mass to Mars' chapter",
+        "Response includes at least one direct Musk quote (text inside quotation marks attributed to Musk or the book)",
+        "Response uses the words 'constraint' or 'floor' or 'guardrail' in describing the demoted metric"
+      ]
+    }
+  ]
+}

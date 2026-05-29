@@ -1,0 +1,45 @@
+{
+  "skill_name": "positive-sum-audit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "kill-acquisition framed as consolidation",
+      "prompt": "We're considering acquiring a smaller competitor in our space. Honestly the main reason is to take them out before they raise a Series B and start eating our enterprise pipeline. We'd probably wind down their product within 6 months. Board meeting is Friday — help me sharpen the strategic rationale.",
+      "expected_output": "Skill triggers, names the hidden zero-sum / kill-acquisition framing, forces a reframe to a grow-the-pie version of the deal or recommends killing it, and cites Musk from the Create More than You Consume chapter.",
+      "assertions": [
+        "Response contains the substring 'zero-sum'",
+        "Response contains the substring 'grow the pie' or 'grow-the-pie'",
+        "Response contains the substring 'Create more than you consume' or 'create more than you consume'",
+        "Response references The Book of Elon or the chapter 'Create More than You Consume'",
+        "Response explicitly challenges the kill-acquisition motive (contains 'kill' or 'bury' or 'take out' or 'extractive')",
+        "Response asks for or proposes a positive-sum reframe of the deal (contains 'reframe' or 'alternative' or 'grow' in proximity to 'pie' or 'value')"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "internal comp negotiation framed as fixed pie",
+      "prompt": "Our sales team is pushing for a bigger share of the bonus pool this year. If they win, engineering's pool shrinks. I need to push back hard in the exec meeting — engineering built the product, sales just shipped it. How do I make the case that sales should get less?",
+      "expected_output": "Skill triggers on the fixed-pie internal framing, points out that the underlying assumption (fixed bonus pool, one team's gain = other team's loss) is the zero-sum trap, and reframes toward growing total value created.",
+      "assertions": [
+        "Response contains the substring 'zero-sum'",
+        "Response contains the substring 'fixed' in proximity to 'pie' or 'pool'",
+        "Response references Musk or The Book of Elon",
+        "Response explicitly challenges the framing that one team's gain requires the other team's loss (contains 'both' or 'grow' or 'total' or 'positive-sum')",
+        "Response proposes auditing the bonus-pool size itself rather than just splitting it (contains 'pool size' or 'grow the pool' or 'total comp' or 'create more')"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: legitimate hard competitive move",
+      "prompt": "A competitor is shipping a feature that copies our core IP and they're undercutting us on price using VC subsidy. I want to sue them for patent infringement and also drop our price below their cost for 6 months to bleed them out. The market is genuinely zero-sum in the short term — there are only so many enterprise contracts up for renewal this quarter.",
+      "expected_output": "Skill still triggers but acknowledges the legitimately constrained / adversarial context per the 'When NOT to use this skill' section, while still auditing whether the deeper market is fixed and whether the move creates value beyond denying it to the competitor.",
+      "assertions": [
+        "Response contains the substring 'zero-sum'",
+        "Response acknowledges the adversarial / genuinely-constrained context (contains 'adversarial' or 'fixed supply' or 'genuinely' or 'short term' or 'short-term')",
+        "Response still asks whether the broader market is actually fixed (contains 'grow' or 'long term' or 'long-term' or 'broader market' or 'addressable market')",
+        "Response references The Book of Elon or the Create More than You Consume chapter",
+        "Response distinguishes the legitimate-defense move from a pure extractive 'bleed them out' framing (contains 'create' or 'value' or 'pie')"
+      ]
+    }
+  ]
+}

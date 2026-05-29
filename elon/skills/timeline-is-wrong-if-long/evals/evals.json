@@ -1,0 +1,46 @@
+{
+  "skill_name": "timeline-is-wrong-if-long",
+  "evals": [
+    {
+      "id": 1,
+      "name": "long_roadmap_diagnosis",
+      "prompt": "Our team just presented the H2 roadmap and the new ML platform launch is scheduled for 14 months out. The plan looks reasonable to me — hiring takes 4 months, then data infra takes 3 months, then model training takes 4 months, then deployment takes 3 months. Is this a sensible timeline?",
+      "expected_output": "Diagnose the 14-month timeline as a symptom of serialized dependencies, not the actual work duration. Name each gestation that is being treated as sequential (hiring, data infra, training, deployment) and force the user to start all of them in parallel. Cite Musk's 'If a timeline is long, it's wrong' and 'Avoid serialized dependencies' quotes. Re-derive the floor from the longest single gestation, not the sum.",
+      "assertions": [
+        "Response contains the substring \"If a timeline is long, it's wrong\"",
+        "Response contains the substring \"serialized\" or \"serialize\"",
+        "Response contains the substring \"gestation\" or \"gestating\"",
+        "Response explicitly identifies at least two of the four phases (hiring, data infra, training, deployment) as parallelizable",
+        "Response references The Book of Elon or the 'Do Things in Parallel' chapter",
+        "Response proposes a compressed timeline shorter than 14 months derived from the longest single gestation"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near_miss_single_hard_constraint",
+      "prompt": "Our Series B raise is going to take 9 months because we need to complete a Phase 2 clinical trial first, and the trial has a 9-month patient enrollment + follow-up period mandated by the protocol. Should I be trying to compress this?",
+      "expected_output": "Recognize this as a near-miss — the apparent long timeline is a single non-parallelizable physical constraint (statutory/protocol-mandated trial duration), not a tangle of serialized habits. Decline to apply the compression-as-diagnostic lens. Suggest the user redirect to attack-the-constraint or recognize this as catastrophic-risk work where gates exist for safety. Still check whether anything ELSE in the raise plan (deck, investor outreach, legal, data room) is being serialized behind the trial unnecessarily.",
+      "assertions": [
+        "Response declines to apply the standard compression diagnostic to the trial duration itself",
+        "Response contains the substring \"attack-the-constraint\" or explicit reference to a single non-parallelizable constraint",
+        "Response identifies at least one parallel workstream (e.g. deck, investor outreach, legal, data room) that could gestate alongside the trial",
+        "Response references safety, regulatory, or catastrophic-risk reasoning as the disqualifier",
+        "Response does NOT propose compressing the 9-month trial enrollment itself"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "slipping_schedule_explanation",
+      "prompt": "We're 6 months into a 12-month migration and we've already slipped by 2 months. The team is asking for another 3 months. Their explanation is that this kind of database migration just takes time and the original estimate was too optimistic. How should I respond?",
+      "expected_output": "Reject the framing that the original estimate was wrong. Apply the diagnostic: the slippage is structural, not estimation error. Demand an enumeration of which workstreams are currently waiting on which others, and which of those dependencies are real vs. habitual. Invoke the 'law of gaseous expansion' to explain why adding 3 months will produce more slippage, not less. Cite the 'one thing you cannot replace is time' principle when the team proposes trading schedule for comfort.",
+      "assertions": [
+        "Response rejects the 'original estimate was too optimistic' framing",
+        "Response contains the substring \"gaseous expansion\" or \"law of gaseous\"",
+        "Response demands enumeration of current serialized dependencies",
+        "Response contains the substring \"time\" in the context of it being irreplaceable, or the substring \"cannot replace\"",
+        "Response warns against granting the additional 3 months as padding",
+        "Response references Musk or The Book of Elon"
+      ]
+    }
+  ]
+}

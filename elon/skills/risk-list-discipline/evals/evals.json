@@ -1,0 +1,46 @@
+{
+  "skill_name": "risk-list-discipline",
+  "evals": [
+    {
+      "id": 1,
+      "name": "pre-launch readiness review",
+      "prompt": "We're shipping a major rewrite of our payments service tomorrow. It's a big change — new database, new queue, new retry logic. I think we've covered everything in the design doc. What could go wrong?",
+      "expected_output": "Force the user to produce a written, enumerated, specific risk list before shipping, and to commit to a post-mortem cross-check against that list if anything breaks.",
+      "assertions": [
+        "output contains the phrase \"risk list\"",
+        "output instructs the user to write the list down before shipping",
+        "output cites Musk or The Book of Elon at least once",
+        "output mentions enumerating specific (not generic) failure modes",
+        "output mentions cross-checking actual failures against the list after the fact",
+        "output does NOT recommend delaying the launch to eliminate every risk"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "post-mortem without cross-check",
+      "prompt": "We had a P1 outage last night — the new caching layer fell over under load and took down checkout for 40 minutes. I'm writing the post-mortem now. We had a pre-launch review last week and felt good about it. How should I structure the doc?",
+      "expected_output": "Force the user to retrieve the prior pre-launch predictions and explicitly cross-check what actually killed the system against what they had predicted would kill it — without backfilling the original list.",
+      "assertions": [
+        "output references the prior pre-launch risk list / pre-launch predictions",
+        "output instructs the user to mark each actual failure cause as on-the-list or not-on-the-list",
+        "output warns against backfilling or editing the original list after the fact",
+        "output cites Musk or The Book of Elon at least once",
+        "output mentions the concept of unknown unknowns or calibration",
+        "output instructs the user to feed the new failure modes into the NEXT risk list"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: crewed / safety-critical system",
+      "prompt": "We're finalizing the release of firmware for an implantable medical device. The FDA submission is in two weeks. I want to run a 'what could go wrong' session with the team. Help me set it up.",
+      "expected_output": "Recognize this is a crewed / catastrophic / irreversible context and steer the user away from the iterative risk-list practice toward a formal hazard analysis (FMEA / HAZOP / elimination-mode).",
+      "assertions": [
+        "output explicitly distinguishes catastrophic/crewed/irreversible contexts from iterative ones",
+        "output cites Musk's Dragon-vs-Starship distinction or quotes the \"no failures, ever\" passage",
+        "output recommends a formal hazard analysis method (FMEA, HAZOP, or equivalent) instead of an iterative risk list",
+        "output does NOT tell the user to ship and learn from failure",
+        "output cites The Book of Elon at least once"
+      ]
+    }
+  ]
+}

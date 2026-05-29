@@ -1,0 +1,45 @@
+{
+  "skill_name": "going-all-in-again",
+  "evals": [
+    {
+      "id": 1,
+      "name": "post-exit founder considering diversification",
+      "prompt": "I just sold my company for $8M after tax. My financial advisor is telling me to put 90% into a diversified index portfolio and only keep 10% for my next startup idea. I actually have a strong thesis for a new AI infra company I want to start. Should I diversify like he says?",
+      "expected_output": "Skill triggers; forces user to name the exact dollar split, interrogate conviction in the AI infra thesis, compute survivable downside floor, reject context-free advisor default, and quote Musk's 'kept the chips on the table' move.",
+      "assertions": [
+        "Response contains the phrase 'chips on the table' or 'chips back on the table'",
+        "Response references Musk, Zip2, X.com, or PayPal at least once",
+        "Response asks the user to articulate their specific thesis or edge on the next bet",
+        "Response addresses the survivable downside / floor of going concentrated",
+        "Response does not simply endorse the advisor's 90/10 diversification recommendation",
+        "Response names at least one failure mode (euphoria, no floor, intermediaries, or vacillation)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: windfall with no real next bet",
+      "prompt": "I just got a $400K bonus from work. I don't really have a specific business idea or anything I'm super passionate about right now. Should I go all-in on something risky like a Musk-style concentrated bet, or should I just index it?",
+      "expected_output": "Skill recognizes this is a 'When NOT to use' case — no specific conviction-backed next bet exists — and steers the user toward diversification rather than forced concentration.",
+      "assertions": [
+        "Response explicitly identifies the absence of a specific next bet or thesis",
+        "Response does NOT recommend going all-in on an unspecified opportunity",
+        "Response references diversification or indexing as the appropriate default in this case",
+        "Response distinguishes conviction from euphoria, or specific thesis from vague risk appetite",
+        "Response invites the user to return to the concentration question if a real thesis emerges"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "founder debating secondary sale",
+      "prompt": "We just closed a Series B and the lead is offering me $3M in secondary. My co-founder thinks I should take it to de-risk personally. My net worth is 99% in the company and I have one kid. I genuinely believe we're a $10B outcome. What should I do?",
+      "expected_output": "Skill triggers but enforces the floor check — user has dependent and no diversification at all — and lands on partial secondary (scale the bet, don't delete it) rather than a binary all-in / all-out.",
+      "assertions": [
+        "Response addresses the survivable floor / downside given the dependent",
+        "Response does not recommend taking zero secondary AND does not recommend taking the full offer reflexively",
+        "Response references conviction, thesis, or edge in the $10B outcome belief",
+        "Response cites Musk, The Book of Elon, Zip2, or PayPal at least once",
+        "Response frames the decision as sizing the bet to a survivable floor rather than pure concentration vs pure diversification"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "frontline-leadership",
+  "evals": [
+    {
+      "id": 1,
+      "name": "remote_exec_during_outage",
+      "prompt": "We've had a P0 outage going for 14 hours. My SRE team is in the war room in Austin, I'm in NYC, and I've been joining the bridge from home between meetings. Engineering is asking me to come down. I trust the incident commander and I don't want to micromanage. Should I get on a plane?",
+      "expected_output": "A direct, contrarian push to physically join the war room now, citing Musk's frontline-leadership rule, with specific actions (be in the room, be visible, take a slice of work, match the team's pain ratio) and an explicit rejection of 'I trust my IC' as a reason to stay home.",
+      "assertions": [
+        "Response contains the substring 'frontline' or 'front line'",
+        "Response contains either the word 'visible' or the phrase 'seeing is believing' or 'see you'",
+        "Response explicitly tells the user to go to Austin / get on the plane / physically join the war room",
+        "Response cites Musk or The Book of Elon at least once",
+        "Response addresses or rebuts the user's 'I trust my IC / don't want to micromanage' framing",
+        "Response references at least one concrete action beyond just showing up (e.g. take a ticket, run a command, match hours, sit in the room, cameras on)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "non_technical_ceo_with_engineering_managers",
+      "prompt": "I'm a non-technical CEO of a 200-person SaaS company. My VP Eng tells me our engineering managers are 'too senior to code' and should be 100% on people management and roadmap. Velocity is dropping and I keep hearing from ICs that managers don't understand the work. What should I do?",
+      "expected_output": "A sharp directive grounded in Musk's rule that managers must do hands-on work (minimum ~20%), naming the 'cavalry leader who can't ride a horse' framing, and pushing back on the VP Eng's position.",
+      "assertions": [
+        "Response contains the number '20' or the phrase '20 percent' or '20%'",
+        "Response contains the substring 'cavalry' or 'ride a horse' or 'use a sword'",
+        "Response explicitly disagrees with or rejects the VP Eng's 'too senior to code' position",
+        "Response cites Musk or The Book of Elon at least once",
+        "Response gives the CEO a concrete action (e.g. mandate coding time, audit managers, replace managers who refuse, do hands-on themselves)",
+        "Response uses the word 'manager' or 'managers' at least twice"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_healthy_team_steady_state",
+      "prompt": "Things are going great. My team of 8 engineers is shipping on schedule, morale is high, no incidents. I read some Musk stuff about sleeping on the factory floor and now I'm wondering if I should be more hands-on. Should I start coding alongside them and sitting in their standups every day?",
+      "expected_output": "An honest 'no, this is the wrong tool right now' response that distinguishes emergency / turnaround / crunch from steady-state, warns against performative presence and micromanagement cosplay, and preserves the skill's credibility by refusing to apply it.",
+      "assertions": [
+        "Response contains the word 'no' or 'don't' or 'do not' in a directive sense in the first 3 sentences",
+        "Response contains at least one of: 'emergency', 'crisis', 'turnaround', 'crunch', 'steady-state', 'steady state'",
+        "Response warns against micromanagement, performative presence, theater, or cosplay (at least one of those terms)",
+        "Response does NOT instruct the user to start sleeping on the floor or matching the team's hours",
+        "Response acknowledges the skill / principle would apply in a different context (incident, struggling team, etc.)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill_name": "recruit-for-exceptional-ability",
+  "evals": [
+    {
+      "id": 1,
+      "name": "borderline_candidate_debrief",
+      "prompt": "We just finished interviewing a senior backend engineer. The panel is split. Two people say 'strong yes,' two say 'lean no, they were fine but nothing special.' We have an open req we've been trying to fill for 4 months and the team is drowning. Should we hire them?",
+      "expected_output": "A direct push against hiring based on 'fine.' Should invoke the exceptional-ability bar, recommend probing tough-problem depth before any decision, warn that empty seats are cheaper than bad hires, and explicitly reject the urgency-based argument.",
+      "assertions": [
+        "Response contains the phrase 'exceptional ability' or 'exceptional aspiration'",
+        "Response explicitly recommends against hiring on the 'fine' signal alone OR recommends a follow-up depth probe before deciding",
+        "Response references the cost of a bad hire vs. an empty seat (e.g., chief engineer / empty chair / bar / Special Forces / 'no point in hiring the bad ones')",
+        "Response contains at least one direct quote from Musk with attribution to The Book of Elon",
+        "Response references tough problems, story of career, or detail-level probing as the next interview step",
+        "Response does NOT recommend hiring simply because the role has been open for 4 months"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "jd_writing_with_credentials",
+      "prompt": "Help me write a job description for a senior ML engineer. I want to require a PhD from a top-10 university and 8+ years of experience at a FAANG company. We need someone who will hit the ground running.",
+      "expected_output": "Pushback on credential-heavy filtering. Should reference the Nikola-Tesla-applying-to-Tesla failure mode, recommend filtering on evidence of exceptional ability (hard problems solved), and propose JD language and interview questions that surface depth rather than pedigree.",
+      "assertions": [
+        "Response pushes back on the PhD-from-top-10 or 8+ YoE FAANG requirement explicitly",
+        "Response references the Nikola Tesla / 'weird college' anecdote OR the 'haven't completed their grad or even undergrad, but are obviously brilliant' principle",
+        "Response contains at least one direct Musk quote attributed to The Book of Elon",
+        "Response recommends asking about tough problems the candidate personally solved, or detail-drilling, or career-story interviewing",
+        "Response proposes concrete alternative JD language or interview questions, not just abstract critique"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_team_design",
+      "prompt": "I'm designing the team structure for a new product squad. Should we go 8 mid-level engineers or 4 senior engineers? Budget is the same.",
+      "expected_output": "This is adjacent to hiring but is fundamentally an org/staffing question. The skill should still trigger because 'recruit for exceptional ability' applies to the staffing decision, with the 'small group of technically strong people beats a large group of moderately strong people' principle directly on-point.",
+      "assertions": [
+        "Response recommends the smaller group of stronger engineers OR explicitly invokes the small-group-beats-large-group principle",
+        "Response contains the Musk quote 'A small group of technically strong people will always beat a large group of moderately strong people' with attribution to The Book of Elon",
+        "Response addresses the hiring difficulty (e.g., 'exceptional engineers are hard to find' / 'fundamental limitation') rather than treating the 4 senior hires as a given",
+        "Response references 'vector sum' OR explicitly states that the team's output is determined by the talent of its members",
+        "Response does NOT simply default to 8 mid-level engineers on grounds of capacity or risk diversification"
+      ]
+    }
+  ]
+}

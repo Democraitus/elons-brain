@@ -1,0 +1,44 @@
+{
+  "skill_name": "skip-level",
+  "evals": [
+    {
+      "id": 1,
+      "name": "exec setting threshold from VP deck",
+      "prompt": "My VP of Infra sent me a deck saying our p99 latency budget should be 800ms because going lower would require a major rewrite. I need to approve or push back by Friday. What should I do?",
+      "expected_output": "The skill should fire and tell the user to go talk directly to the on-call engineers / ICs who own the latency-critical path, ask them what number makes them nervous, then push past their first answer like Musk did with Starship wall thickness. Should explicitly cite the welder/4.8mm/4mm anecdote and warn against accepting the VP's filtered number.",
+      "assertions": [
+        "Response contains the phrase 'skip level' or 'skip-level'",
+        "Response references talking directly to the engineers / ICs / on-call / people doing the work (not the VP)",
+        "Response references the Starship / welder / wall thickness / 4.8 / 4 millimeter anecdote",
+        "Response advises asking for the raw number or 'what makes you nervous' rather than asking for a recommendation",
+        "Response warns about the VP's number being filtered or politically buffered",
+        "Response does NOT advise simply accepting the VP's 800ms recommendation as-is"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss generic comms question",
+      "prompt": "How should I structure my weekly all-hands so information flows better across the company?",
+      "expected_output": "This is a near-miss. The skill is specifically about executive ground-truth investigation via skip-level meetings, not generic communication structure. The skill should either decline to fire OR if it fires, it should specifically reframe to skip-level diagnostics for problem-solving, not all-hands design, and explicitly note this is not generic comms advice.",
+      "assertions": [
+        "Response either declines to apply skip-level OR explicitly distinguishes skip-level (executive problem investigation) from general all-hands / communication design",
+        "Response does NOT prescribe skip-level as a substitute for the all-hands itself",
+        "If skip-level is mentioned, it is tied specifically to investigating a concrete problem or setting a concrete spec, not to general information flow",
+        "Response does not invent quotes; any Musk quote used appears in the source material around lines 2000-2016 of the book"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "debugging a broken pipeline",
+      "prompt": "Our data pipeline has been flaky for three weeks. My director keeps telling me the team is on it and it's 'almost fixed' but it keeps breaking. What's my move?",
+      "expected_output": "Skill should fire hard. User is an executive getting filtered status from a director about a broken system. Should direct them to physically go to the on-call engineer, ask for raw failure-mode data, and not let the director mediate.",
+      "assertions": [
+        "Response contains 'skip level' or 'skip-level'",
+        "Response advises bypassing the director and talking directly to the IC / on-call / engineer doing the actual work",
+        "Response references going to the source / where the problem is / 'go as close to the source as possible'",
+        "Response warns against accepting the director's 'almost fixed' summary at face value",
+        "Response advises against having the director set up or attend the skip-level meeting"
+      ]
+    }
+  ]
+}

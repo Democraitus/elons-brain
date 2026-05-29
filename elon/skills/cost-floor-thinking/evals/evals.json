@@ -1,0 +1,45 @@
+{
+  "skill_name": "cost-floor-thinking",
+  "evals": [
+    {
+      "id": 1,
+      "name": "saas_inference_cogs_plateau",
+      "prompt": "Our LLM API product has been doing cost-down work for three quarters. We've squeezed vendor pricing, moved to spot GPUs, and our marginal cost per million tokens dropped from $0.80 to $0.55. The CFO wants another 20% next year but the team thinks we're hitting structural limits — that's just what inference costs. Help me think about whether we're actually near the floor or not.",
+      "expected_output": "Response should name the consumed-inputs floor (electricity / silicon-time per million tokens at commodity rates), compute the user's current multiple above it, reject 'structural' framing without a physics argument, and identify which non-consumed costs (idle GPU time, batching inefficiency, ops, refurbishment-equivalent) are blocking convergence. Should distinguish operating-cost floor from static BOM floor.",
+      "assertions": [
+        "Response contains the word 'floor' at least twice",
+        "Response contains either 'propellant' or a direct reference to the propellant-cost analogy",
+        "Response explicitly computes or asks the user to compute a multiple/ratio of current cost to floor cost",
+        "Response challenges or rejects the 'structural limits' framing",
+        "Response references at least one of: electricity, kWh, joules, watts, silicon, or GPU-utilization as a consumed-input proxy",
+        "Response distinguishes recurring/operating cost from static BOM or one-time build cost"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fulfillment_per_package_cost",
+      "prompt": "We run a same-day delivery service. Per-package cost is $4.10 and has been flat for six months despite route optimization. Leadership wants a cost-down plan. Most of the cost is labor (driver + sorter time) and vehicle depreciation. What target should we set and where should we attack?",
+      "expected_output": "Response should name the consumed-inputs floor (fuel/electricity + packaging + per-package bandwidth/compute, etc.), state the multiple above floor, identify labor and depreciation as the deletable gap (not structural), and route the roadmap to rate-of-reuse (deliveries per vehicle-day, packages per route) and between-cycle automation rather than line-item cuts. Should explicitly call out that labor and refurbishment-style costs are not fixed.",
+      "assertions": [
+        "Response names a specific consumed-inputs floor (fuel, energy, packaging, or similar) and gives or asks for a dollar figure",
+        "Response explicitly computes a ratio of current $4.10 cost to the named floor",
+        "Response identifies labor and/or depreciation as deletable rather than fixed",
+        "Response references rate of reuse, cycle time, cycles per day, or throughput as a cost lever",
+        "Response references between-cycle or 'between flights' work / automation as a target",
+        "Response includes at least one direct quoted phrase from Musk (look for 'cost of propellant', 'holy grail', 'rapid and complete', or 'between flights')"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_one_shot_hardware_bom",
+      "prompt": "We're designing a new consumer hardware device. First production run is 10,000 units. What's the cheapest the BOM can be? I want to know the absolute floor on per-device material cost.",
+      "expected_output": "This is a near-miss. The user is asking about a static BOM / one-shot material cost — the magic-wand-number / idiot-index domain — not the recurring asymptotic operating-cost floor. Response should recognize this is the wrong tool, redirect to BOM-floor reasoning, and only invoke cost-floor-thinking if the user reframes to recurring per-unit cost at steady state (e.g., cost per user per month, refurbishment, or repeated production runs).",
+      "assertions": [
+        "Response explicitly notes this is a static BOM / one-time cost question, not a recurring/operating-cost question",
+        "Response references the distinction between BOM floor and operating-cost floor at least once",
+        "Response either redirects to BOM/raw-material reasoning or asks a clarifying question about whether the user means recurring per-unit cost",
+        "Response does NOT compute a propellant-style asymptote as if it were the right framing for a one-shot BOM question"
+      ]
+    }
+  ]
+}

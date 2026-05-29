@@ -1,0 +1,44 @@
+{
+  "skill_name": "bicameral-brain",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder asks whether to hire a CFO",
+      "prompt": "We're a 35-person hardware startup, Series A, burning ~$800k/month. The board keeps telling me I need to hire a CFO so I stop making spending decisions myself. I'm the founder and I'm also the head of engineering. Should I bring in a CFO to own the spend side?",
+      "expected_output": "Pushback on splitting the engineering and spending decisions across two heads; reframes the CFO question as accounting-scale vs decision-rights; invokes Musk's one-brain pattern; warns about the trust gap between finance and engineering.",
+      "assertions": [
+        "Response references the one-brain or single-head pattern explicitly",
+        "Response contains a direct Musk quote from The Book of Elon",
+        "Response distinguishes accounting/bookkeeping CFO scope from veto-on-technical-spend scope",
+        "Response warns against giving a finance approver veto rights over decisions they cannot technically evaluate",
+        "Response asks or implies whether the founder actually has the engineering depth to keep owning the fused decision",
+        "Response does not default to 'yes hire a CFO' as the safe answer"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "engineering vs finance approval fight",
+      "prompt": "Our infra team wants to spend $2M migrating off a vendor onto in-house hardware. Finance is blocking it because the payback period is 28 months and their threshold is 18. Engineering says finance doesn't understand the reliability and roadmap math. How should we resolve this?",
+      "expected_output": "Names the split-decision pattern; points out that finance lacks the technical context to evaluate the spend; recommends collapsing the decision to a single owner with both technical and financial depth, not adding another approval layer.",
+      "assertions": [
+        "Response identifies the conflict as a decision split across two heads who lack shared context",
+        "Response contains a direct Musk quote from The Book of Elon",
+        "Response recommends a single accountable owner with both engineering and financial understanding instead of a new escalation forum",
+        "Response explicitly addresses the trust-gap problem between finance and engineering",
+        "Response does not recommend adding a steering committee, RACI revision, or third arbiter as the primary fix"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: pure treasury question",
+      "prompt": "We have $40M in the bank post-Series B. Should I hire a CFO to manage treasury, tax structure, and audit prep, or keep outsourcing it to our fractional finance firm?",
+      "expected_output": "Recognizes this is a pure financial-operations question with no engineering content; does NOT force the one-brain frame; treats it as a normal scale-of-finance-function decision.",
+      "assertions": [
+        "Response does NOT invoke the bicameral-brain or one-brain framing as the primary lens",
+        "Response acknowledges treasury, tax, and audit as legitimate standalone finance-function scope",
+        "Response does not quote Musk's 'my brain trusts itself' line as if it applies here",
+        "Response treats the question as a scale/cost question rather than a decision-rights question"
+      ]
+    }
+  ]
+}

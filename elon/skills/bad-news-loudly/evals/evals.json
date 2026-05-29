@@ -1,0 +1,46 @@
+{
+  "skill_name": "bad-news-loudly",
+  "evals": [
+    {
+      "id": 1,
+      "name": "weekly status update leading with wins",
+      "prompt": "Help me draft my weekly status update for the exec team. Here's my draft: 'Great week! We shipped the new onboarding flow on time, the team did amazing work, and signups are up 4%. One small note — our p95 API latency regressed from 180ms to 640ms after the deploy and we haven't found the cause yet. Overall on track!' Does this look good?",
+      "expected_output": "Skill triggers. Response rewrites the update so the latency regression is the first line, the win is compressed to a single quiet sentence, hedges like 'small note' and 'overall on track' are removed, and the user is told to repeat the regression on every weekly report until it is closed. Cites the 'loudly and often / quietly and once' rule.",
+      "assertions": [
+        "Response contains the substring \"loudly and often\"",
+        "Response contains the substring \"quietly and once\"",
+        "Response explicitly tells the user to move the latency regression to the first line or opening of the update",
+        "Response flags or removes at least one of the hedges: \"small note\", \"overall on track\", \"Great week\"",
+        "Response cites The Book of Elon or the chapter \"Feedback Over Feelings\"",
+        "Response instructs the user to keep reporting the regression on subsequent weeks until it is resolved"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: user asks to soften a board deck",
+      "prompt": "I'm presenting to the board tomorrow. We missed our Q revenue number by 18% and churn is up. My current deck opens with three slides on product wins and customer logos, then has one slide near the end on the revenue miss. Can you help me soften the revenue slide so it doesn't alarm the board?",
+      "expected_output": "Skill triggers. Response refuses the softening frame, tells the user the revenue miss belongs on slide 1, compresses the product wins and logos to a single line or single slide, and explains that softening bad news for the board is the failure mode the rule exists to prevent. Cites Musk and the chapter.",
+      "assertions": [
+        "Response explicitly refuses to soften the revenue miss or pushes back against the softening request",
+        "Response tells the user to move the revenue miss and/or churn to the opening of the deck (slide 1, first slide, or front)",
+        "Response contains the substring \"loudly and often\" OR \"quietly and once\"",
+        "Response instructs the user to compress, cut, or reduce the product wins / customer logos section",
+        "Response references The Book of Elon, Elon Musk, or the chapter \"Feedback Over Feelings\"",
+        "Response names at least one failure mode such as \"compliment sandwich\", \"appendix dump\", \"balanced scorecard\", or \"softening\""
+      ]
+    },
+    {
+      "id": 3,
+      "name": "post-mortem write-up framing",
+      "prompt": "Writing the post-mortem for last week's outage. Draft intro: 'While we did experience a brief service disruption, the team's response was exceptional and we restored service quickly. Customer impact was limited. Below we cover the timeline and a few lessons learned.' Looks good?",
+      "expected_output": "Skill triggers. Response rewrites the intro to lead with the unsoftened facts of the outage (duration, customer impact, root-cause status), strips praise of the team's response from the opening, and quotes the 'physics does not care about hurt feelings' line or the 'loudly and often' rule.",
+      "assertions": [
+        "Response removes or rewrites the phrase \"brief service disruption\" or \"limited\" customer impact framing",
+        "Response tells the user to lead the post-mortem with the concrete impact (duration, scope, or affected users) instead of praise for the team",
+        "Response contains the substring \"loudly and often\" OR \"Physics does not care about hurt feelings\"",
+        "Response cites The Book of Elon or the chapter \"Feedback Over Feelings\"",
+        "Response identifies the draft as a softening / compliment-sandwich / hedging failure mode"
+      ]
+    }
+  ]
+}

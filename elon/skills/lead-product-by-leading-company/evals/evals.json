@@ -1,0 +1,45 @@
+{
+  "skill_name": "lead-product-by-leading-company",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder wants to hire CEO and stay CTO",
+      "prompt": "I'm the technical co-founder of a hardware startup. We're 18 months in, 22 people, just closed a Series A. The board and my co-founder both think we should hire a real CEO so I can focus on what I'm best at — the technology and product. I genuinely hate the business stuff. Should I hire a CEO and stay on as CTO/Chief Product Officer?",
+      "expected_output": "A direct challenge that names the comfort-driven motive, forces the user to test whether the company's edge is technology, lists product-defining calls a CTO will lose to the CEO, and references Musk's Tesla experience as the structural precedent.",
+      "assertions": [
+        "Response contains the substring 'CEO'",
+        "Response references Musk or Tesla or The Book of Elon",
+        "Response contains the substring 'product' at least three times",
+        "Response challenges or pushes back on the user's plan rather than agreeing",
+        "Response names at least one specific decision category (e.g., capital, hiring, suppliers, schedule, pricing) that a non-CEO product officer will lose authority over",
+        "Response addresses the 'I hate the business stuff' rationalization explicitly"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "VP product losing fights with finance",
+      "prompt": "I'm VP of Product at a 60-person AI infrastructure startup. Our CEO came from sales. Every time I push for a longer engineering investment or to kill a customer feature that's hurting the architecture, I lose the argument to the CFO and the CEO. I'm exhausted. Should I just quit?",
+      "expected_output": "A reframe that treats the lost battles as structural (not personal), names that at a tech-edge company the CEO IS the product officer, and forces a decision between fighting for the CEO seat, accepting the losses, or leaving — without sympathetic agreement that quitting is the obvious move.",
+      "assertions": [
+        "Response references Musk or The Book of Elon or Tesla",
+        "Response identifies the situation as structural rather than personal",
+        "Response contains the substring 'CEO'",
+        "Response presents at least two distinct options (not just 'quit')",
+        "Response addresses whether the company's edge is technology/product",
+        "Response does not simply validate the user's instinct to quit without challenge"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: junior IC offered CTO title at someone else's startup",
+      "prompt": "A friend's pre-seed startup offered me the CTO title. I'd be employee #3. The CEO is non-technical but a strong fundraiser. Should I take it?",
+      "expected_output": "Recognition that this is NOT the same situation as a founder splitting their own seat — different question. May offer brief framing but should not force the full 'take the CEO seat' analysis on a non-founder employment decision.",
+      "assertions": [
+        "Response distinguishes this from a founder role-split decision OR notes the user is not a founder",
+        "Response does not insist the user must become CEO of the friend's company",
+        "Response contains the substring 'CTO' or 'CEO'",
+        "Response addresses the technical-edge question or the authority-of-the-CTO-role question"
+      ]
+    }
+  ]
+}

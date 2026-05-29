@@ -1,0 +1,45 @@
+{
+  "skill_name": "manufacturing-is-the-moat",
+  "evals": [
+    {
+      "id": 1,
+      "name": "prototype-to-volume scaling decision",
+      "prompt": "Our hardware startup just shipped a working prototype of our consumer drone. Series B is closing. The board wants us to focus the next 18 months on adding features and polish before scaling. We figure manufacturing is mostly an execution problem we can hand to a contract manufacturer in Shenzhen. Where should our moat actually come from?",
+      "expected_output": "Skill reframes the moat away from features toward the production system, invokes the 10x-100x effort rule, warns against outsourcing the production system to a CM, and forces the user to identify their throughput-limiting node.",
+      "assertions": [
+        "Response contains the substring \"Manufacturing Is The Moat\" or \"manufacturing-is-the-moat\"",
+        "Response contains the substring \"10x\" or \"ten to one hundred\" or \"1,000 percent\" or \"10,000 percent\"",
+        "Response contains a direct Musk quote with citation to The Book of Elon",
+        "Response explicitly warns against outsourcing production to the contract manufacturer or notes the supplier sets the throughput ceiling",
+        "Response references either \"economies of scale\" or \"scale and technology\" as the moat definition",
+        "Response challenges the framing that features/polish are the right next investment"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: pure-SaaS moat question",
+      "prompt": "We run a pure B2B SaaS doing AI-powered contract review. No hardware, no fulfillment, no physical product. The CEO keeps quoting Musk about 'manufacturing is the moat' and wants us to build our own GPU datacenter instead of using AWS. Is this the right framework for us?",
+      "expected_output": "Skill recognizes this as a near-miss / partial fit, distinguishes pure-software from hardware, but identifies the legitimate production-system analog (inference pipeline, cost-per-call, throughput) — and refuses to rubber-stamp building a datacenter without applying the constraint and scale-x-technology tests.",
+      "assertions": [
+        "Response contains the substring \"production system\" or \"production line\" or \"pipeline\"",
+        "Response addresses whether pure software qualifies, referencing the When-NOT-to-use guidance or the unit-cost / scale curve",
+        "Response contains a Musk quote citing The Book of Elon",
+        "Response applies the constraint/bottleneck idea (slowest or least lucky part) or the scale-times-technology test to the GPU datacenter decision",
+        "Response does not unconditionally endorse building the datacenter; it requires the user to compute idle-cost or constraint before committing"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "supplier disaster and the constraint",
+      "prompt": "We make electric motorcycles. One supplier in Taiwan provides our motor controllers. They just had a factory fire and we are down for 6 weeks. Our other 47 suppliers are fine. Production target for the year is toast. What's the lesson and what do we do?",
+      "expected_output": "Skill points to the slowest-least-lucky-part principle as the explicit lesson, forces single-source supplier audit, prices the cost of idle plant, and reframes the moat conversation around supplier diversification / vertical integration rather than treating this as bad luck.",
+      "assertions": [
+        "Response contains the substring \"slowest\" or \"least lucky\" or \"least competent\"",
+        "Response contains a direct Musk quote about suppliers or natural disasters from The Book of Elon",
+        "Response references the cost of an idle factory / burning money while not producing",
+        "Response recommends either supplier diversification, vertical integration, or in-housing the motor controller as a structural fix",
+        "Response frames this as a system-design failure (single point of failure) rather than bad luck"
+      ]
+    }
+  ]
+}

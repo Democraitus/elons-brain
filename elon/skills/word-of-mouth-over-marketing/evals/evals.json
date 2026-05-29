@@ -1,0 +1,46 @@
+{
+  "skill_name": "word-of-mouth-over-marketing",
+  "evals": [
+    {
+      "id": 1,
+      "name": "seed-series-a-wants-paid-ads",
+      "prompt": "We just closed our Series A and the board wants us to put $2M into paid acquisition and hire a CMO to build the brand. Our product has okay retention but growth has plateaued. What's the right marketing budget and channel mix?",
+      "expected_output": "Skill fires; pushes back on paid spend and CMO hire; redirects budget to product/R&D; forces an honest check on whether current users are referring; cites Musk on word of mouth and on not advertising.",
+      "assertions": [
+        "response contains the phrase 'word of mouth'",
+        "response references 'product people love' or 'have a product people love'",
+        "response contains the string 'The Book of Elon'",
+        "response challenges or pushes back on the proposed marketing/CMO spend rather than helping size it",
+        "response explicitly suggests redirecting budget to product, R&D, design, or manufacturing",
+        "response raises retention, referral rate, NPS, or organic growth as the real diagnostic"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "should-we-hire-pr-firm-after-bad-press",
+      "prompt": "We got a really bad TechCrunch hit piece last week and our CEO wants to hire a $40k/month PR firm to shape the narrative and run a counter-campaign. Is that the right move?",
+      "expected_output": "Skill fires; warns against buying narrative; advises emotional detachment; redirects spend to product fixes; cites Musk on press cycle and on not paying for endorsements.",
+      "assertions": [
+        "response contains the string 'The Book of Elon'",
+        "response advises against or pushes back on hiring the PR firm",
+        "response references 'clicks' or the journalist incentive to generate clicks",
+        "response mentions detaching emotionally or not letting press attacks dictate strategy",
+        "response recommends redirecting the PR budget into the product or fixing the underlying issue",
+        "response includes at least one direct quoted line from Musk (text enclosed in quotation marks attributed to him or the book)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss-b2b-enterprise-sales-motion",
+      "prompt": "We sell a $250k/year B2B compliance platform to Fortune 500 banks. We're debating whether to hire two more enterprise AEs or spend the same money on a brand campaign and analyst relations (Gartner, Forrester). Which is better ROI?",
+      "expected_output": "Skill fires partially but acknowledges B2B enterprise nuance from the 'When NOT to use' section; still prefers direct sales/product investment over brand campaign; flags analyst relations as low-signal paid impression.",
+      "assertions": [
+        "response contains the string 'The Book of Elon' or 'word of mouth'",
+        "response acknowledges that B2B enterprise sales is a context where direct sales motion is legitimate",
+        "response recommends the AE hires (sales team) over the brand campaign, or pushes back on the brand campaign specifically",
+        "response questions or critiques spending on analyst relations / brand as low-signal",
+        "response references making the product better or product-driven referrals as the durable channel"
+      ]
+    }
+  ]
+}

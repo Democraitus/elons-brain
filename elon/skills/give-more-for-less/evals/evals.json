@@ -1,0 +1,47 @@
+{
+  "skill_name": "give-more-for-less",
+  "evals": [
+    {
+      "id": 1,
+      "name": "premium-first roadmap for hardware startup",
+      "prompt": "We're building a new consumer robotics product. Board wants us to launch at $499 to maximize TAM from day one. I think we should launch at $4,999 and work our way down. Which is right?",
+      "expected_output": "Skill fires. Answer endorses premium-first launch, references the Roadster -> Model S -> Model 3 sequence, demands a three-generation price plan with roughly halving per generation, and requires that v1 margin fund v2/v3 R&D.",
+      "assertions": [
+        "Response contains the string 'S-curve'",
+        "Response contains the string 'Roadster' OR 'Model S' OR 'Model 3'",
+        "Response references at least three product generations (v1/v2/v3 or first/second/third)",
+        "Response contains the phrase 'three major iterations' OR 'three iterations' OR 'three generations'",
+        "Response cites The Book of Elon at least once",
+        "Response explicitly recommends launching at the higher price point"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: marketing budget reallocation",
+      "prompt": "Our growth is slowing. CMO wants to 3x the paid ads budget next quarter to defend share against a cheaper competitor. Engineering wants that money for a v2 redesign that would cut BOM cost ~40%. How should I think about this?",
+      "expected_output": "Skill fires (near-miss on competitive/pricing strategy). Answer pushes hard toward routing the budget into the v2 cost-down redesign, invokes Musk's 'we put all the money into R&D' / no-advertising stance, and frames ads as noise that does not make the product better.",
+      "assertions": [
+        "Response recommends funding the v2 redesign over the ad spend",
+        "Response contains the string 'advertis' (covers advertise/advertising/advertisement)",
+        "Response contains the phrase 'word of mouth' OR references that good products sell themselves",
+        "Response contains the string 'signal over noise' OR 'make the product better' OR 'make the product great'",
+        "Response cites The Book of Elon or the 'Give People More for Less' chapter",
+        "Response explicitly frames the cheaper competitor through the S-curve / cost-down lens rather than as something to match on price today"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "competing against entrenched incumbent",
+      "prompt": "We're a 2-year-old EV charging startup. The incumbent is 10x our size and just cut prices 20% to squeeze us out. Should we match their price cut or hold?",
+      "expected_output": "Skill fires. Answer rejects the framing of matching incumbent pricing on v1, sets up a multi-generation cost-down roadmap, and uses the premium-margin -> R&D -> next-gen mechanic to argue you out-iterate them rather than out-discount them.",
+      "assertions": [
+        "Response advises against matching the incumbent's price cut on the current generation",
+        "Response contains the string 'iterat' (iterate/iteration/iterations)",
+        "Response references plowing margin or cash flow into R&D / next generation",
+        "Response contains the phrase 'better and cheaper' OR equivalent 'more capability ... cheaper' construction",
+        "Response cites The Book of Elon at least once",
+        "Response explicitly distinguishes competing on the current generation vs. competing on the next generation"
+      ]
+    }
+  ]
+}

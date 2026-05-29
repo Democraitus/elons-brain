@@ -1,0 +1,41 @@
+{
+  "skill_name": "do-things-in-parallel",
+  "evals": [
+    {
+      "id": 1,
+      "name": "compress_serialized_product_rollout",
+      "prompt": "We're planning a Q3 launch of our new payments product. Plan: (1) finish the API design — 4 weeks, (2) then start vendor negotiations with Stripe and Plaid — 6 weeks, (3) then begin SOC2 audit prep — 8 weeks, (4) then hire 2 backend engineers — 6 weeks, (5) then build the integration — 10 weeks, (6) then launch. Total: 34 weeks. Does this look reasonable?",
+      "expected_output": "Skill triggers. Parallelizes vendor talks/SOC2/hiring with API design, recomputes timeline.",
+      "assertions": [
+        "Response invokes the do-things-in-parallel skill",
+        "Response explicitly identifies vendor negotiations, SOC2 prep, and hiring as items that should start on day one in parallel with API design",
+        "Response produces a revised total timeline meaningfully shorter than 34 weeks",
+        "Response distinguishes real dependencies (integration build needs API design) from fake ones"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "respects_real_physical_dependency",
+      "prompt": "We're building a small data center. Step 1: pour the concrete pad (3 weeks). Step 2: erect the steel frame on the pad (2 weeks). Step 3: install racks inside the frame (2 weeks). Step 4: order and install the servers (12-week server lead time, 1 week to install). Step 5: power up. Can we do this faster?",
+      "expected_output": "Skill triggers. Respects pad-before-frame, parallelizes server order with construction.",
+      "assertions": [
+        "Response does NOT recommend parallelizing the concrete pad with the steel frame",
+        "Response explicitly recommends placing the server order on day one in parallel with construction",
+        "Response computes a compressed timeline driven by the server lead time",
+        "Response references the Musk principle that gestation periods can be started earlier"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "hiring_ramp_serialization",
+      "prompt": "Plan for scaling the team: finalize the job specs (2 weeks), then post the roles (1 week), then screen candidates (4 weeks), then interview (4 weeks), then negotiate offers (2 weeks), then onboard (2 weeks). 15 weeks before anyone is productive. Thoughts?",
+      "expected_output": "Skill triggers. Parallelizes spec/post/sourcing, recommends concurrent role pipelines.",
+      "assertions": [
+        "Response identifies that job-spec finalization, role posting, and initial sourcing can begin in parallel",
+        "Response recommends starting sourcing/screening pipelines for multiple roles concurrently",
+        "Response invokes 'if a timeline is long, it's wrong' or equivalent Musk quote",
+        "Response produces a revised estimate noticeably shorter than 15 weeks with a concrete reordering"
+      ]
+    }
+  ]
+}

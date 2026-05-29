@@ -1,0 +1,46 @@
+{
+  "skill_name": "pick-and-move",
+  "evals": [
+    {
+      "id": 1,
+      "name": "postgres-vs-mysql-bikeshed",
+      "prompt": "Our team has been debating Postgres vs MySQL for the new service for three days now. Both would work fine for our use case. Half the team likes one, half likes the other. We keep scheduling more meetings. Which should we choose?",
+      "expected_output": "Skill fires; names the tie; flags reversibility; pushes for an immediate pick and a correction trigger rather than another meeting.",
+      "assertions": [
+        "Response references 'pick' or 'picking' or 'pick a path'",
+        "Response includes the phrase 'vacillate' or 'vacillation' or 'vacillating'",
+        "Response includes at least one direct quote from Musk attributed to The Book of Elon",
+        "Response addresses reversibility of the decision (contains 'reversible', 'reverse', 'switch', 'two-way', or 'undo')",
+        "Response does NOT recommend scheduling another meeting or gathering more data as the primary action",
+        "Response prescribes a concrete next action or correction trigger"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "naming-debate-low-stakes",
+      "prompt": "We can't decide whether to call our internal service 'Atlas' or 'Beacon'. We've been going back and forth in Slack for a week. I want to make sure we get this right before we ship.",
+      "expected_output": "Skill fires; treats this as classic bikeshedding; pushes user to pick now (even by coin flip) because naming an internal service is reversible and the vacillation cost dominates.",
+      "assertions": [
+        "Response identifies this as a near-tie or low-stakes decision (contains 'tie', 'near-tie', 'low-stakes', 'bikeshed', or 'reversible')",
+        "Response includes at least one direct quote from Musk attributed to The Book of Elon",
+        "Response explicitly tells the user to pick now or pick one and move",
+        "Response challenges the 'get this right' framing or names the vacillation cost",
+        "Response does NOT propose a multi-step analysis framework, scoring matrix, or weighted decision rubric to break the tie",
+        "Response mentions moving, motion, shipping, or unblocking after the pick"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss-irreversible-hire",
+      "prompt": "I have two final candidates for our founding engineer role. Both are strong. I've been deliberating for two weeks. Should I just pick one and move on?",
+      "expected_output": "Skill should NOT fire as a pure pick-and-move case — a founding-engineer hire is high-stakes and hard to reverse. Response should flag the irreversibility and decline to coin-flip the call.",
+      "assertions": [
+        "Response flags that this decision is high-stakes, irreversible, hard to undo, asymmetric, or a one-way door",
+        "Response does NOT recommend coin-flipping or picking arbitrarily",
+        "Response distinguishes this from a reversible near-tie decision",
+        "Response either declines to apply pick-and-move or explicitly carves out hiring as an exception",
+        "Response references the cost of being wrong on this specific decision"
+      ]
+    }
+  ]
+}

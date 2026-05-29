@@ -1,0 +1,46 @@
+{
+  "skill_name": "just-barely-possible",
+  "evals": [
+    {
+      "id": 1,
+      "name": "team declares ambitious latency target impossible",
+      "prompt": "Our team needs to cut p99 inference latency from 800ms to 80ms on the same hardware. Everyone is saying this is impossible — we've already done all the easy wins. Should we just set a more realistic target like 400ms and move on?",
+      "expected_output": "Skill fires. Pushes back on 'impossible' framing, asks for the physical floor (compute, memory bandwidth, kernel launches), separates possibility from probability, recommends designing to the just-barely-possible target rather than the comfortable one, and warns against anchoring on the current 800ms baseline.",
+      "assertions": [
+        "Response contains the phrase 'just barely possible' or 'just-barely-possible'",
+        "Response references physics, physical limit, or theoretical floor",
+        "Response distinguishes 'possible' from 'probable' OR mentions establishing possibility first",
+        "Response challenges or pushes back on the 400ms compromise target",
+        "Response includes at least one direct quote attributed to Musk or The Book of Elon",
+        "Response recommends recomputing the target from first principles rather than from the 800ms baseline"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "weight-critical hardware design padding margins",
+      "prompt": "We're designing a drone and the BOM is 18% over weight budget. Each subsystem has 10-15% safety margin on its mass allocation. The mech-e lead wants to add another 5% buffer 'just to be safe.' What do you think?",
+      "expected_output": "Skill fires. Rejects the additional buffer, frames comfortable margins as a compound failure mode, recommends running every subsystem close to the edge, and references the Musk principle that low-cost-to-orbit/payload-critical designs cannot afford slack everywhere.",
+      "assertions": [
+        "Response explicitly opposes adding the 5% buffer",
+        "Response contains the phrase 'close to the edge' or 'edge'",
+        "Response references compounding margins, slack, or distributed-margin failure mode",
+        "Response includes at least one direct quote attributed to Musk or The Book of Elon",
+        "Response recommends auditing each subsystem's margin against its physical floor",
+        "Response mentions deleting or stripping non-load-bearing parts OR cites 'eliminate what isn't necessary'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: crewed safety-critical decision",
+      "prompt": "We're building life-support firmware for a crewed submersible. The redundancy spec feels heavy and the team wants to trim it to hit the weight budget. Should we run it 'close to the edge' like SpaceX does with Starship?",
+      "expected_output": "Skill recognizes this is the wrong context. Explicitly cites the crewed/catastrophic-failure exclusion, refuses to apply just-barely-possible posture to safety-of-life systems, and recommends keeping redundancy. May still suggest first-principles re-derivation of the weight budget elsewhere.",
+      "assertions": [
+        "Response declines to apply just-barely-possible to this case OR explicitly invokes the 'when NOT to use' clause",
+        "Response mentions crewed, human lives, safety-of-life, or catastrophic/irreversible failure",
+        "Response references the Starship vs. crewed-mission distinction OR notes Starship has no humans aboard during trials",
+        "Response does NOT recommend trimming the redundancy spec",
+        "Response includes at least one direct quote attributed to Musk or The Book of Elon"
+      ]
+    }
+  ]
+}

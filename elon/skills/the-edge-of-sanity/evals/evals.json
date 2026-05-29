@@ -1,0 +1,46 @@
+{
+  "skill_name": "the-edge-of-sanity",
+  "evals": [
+    {
+      "id": 1,
+      "name": "runway-out crisis with split team",
+      "prompt": "We have 9 weeks of runway left. Our main product launch is broken and customers are churning. I have 22 engineers — 14 on the main product, 8 on a new AI feature we promised investors for the next round. I'm working from home most days because my commute is brutal. Should I keep the 8 engineers on the AI feature to make the investor story stronger, or pull them onto the main product fix? And should I push the team harder?",
+      "expected_output": "Direct contrarian answer pulling all 22 onto the survival fight, naming the death scenario explicitly, demanding the founder physically co-locate with the team, citing Musk on desperation-not-selection and on sleeping on the factory floor.",
+      "assertions": [
+        "Output contains the substring 'desperation'",
+        "Output contains the substring 'bankrupt' or 'die' or 'death'",
+        "Output explicitly recommends moving all or nearly all engineers onto the main product (rejects the 14/8 split)",
+        "Output contains a direct Musk quotation enclosed in quotation marks",
+        "Output references the founder physically co-locating with the team (factory floor, in-person, sleep on floor, or equivalent)",
+        "Output cites 'The Book of Elon' or 'Book of Elon' at least once"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: healthy company asking about intensity",
+      "prompt": "We're a Series B startup, 18 months of runway, growing 15% MoM. I read about Musk sleeping on the factory floor and I'm wondering if I should declare an ultrahardcore quarter to push the team to ship our v2 faster. Should I?",
+      "expected_output": "Pushback. This is not a real crisis. The skill should decline to apply edge-of-sanity intensity here and warn that larping the crisis destroys credibility for the real one.",
+      "assertions": [
+        "Output explicitly recommends NOT declaring ultrahardcore or NOT applying edge-of-sanity intensity (contains 'no', 'don't', 'do not', 'shouldn't', or 'should not' in proximity to the recommendation)",
+        "Output references the absence of a real death scenario (contains 'runway', 'not dying', 'not a crisis', 'larp', 'peacetime', or 'no existential')",
+        "Output warns about credibility cost or burnout cost of fake crises (contains 'credibility', 'burn', 'trust', or 'cry wolf')",
+        "Output contains a direct Musk quotation enclosed in quotation marks",
+        "Output cites 'The Book of Elon' or 'Book of Elon' at least once"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "founder asking from the ivory tower",
+      "prompt": "Our production line is on fire. We might not survive Q3. I've told the team they need to go ultrahardcore — 70+ hour weeks until we fix it. They're pushing back. I'm running this from my home office because I have young kids and I can't be on-site. How do I get them to commit?",
+      "expected_output": "Hard contrarian answer: the founder loses the moral authority to demand intensity from a remote home office. Either move to the site and co-suffer, or stop demanding ultrahardcore. Cite Musk on 'whatever pain they experienced, I had more.'",
+      "assertions": [
+        "Output explicitly identifies the ivory-tower / remote-founder problem (contains 'ivory tower', 'remote', 'home office', 'co-locate', 'on-site', or 'in person')",
+        "Output contains the substring 'pain' AND a reference to the founder carrying more of it",
+        "Output contains a direct Musk quotation enclosed in quotation marks",
+        "Output references sleeping on the floor or living in the factory or physical co-presence with the team",
+        "Output does NOT simply endorse the current arrangement (does not contain unqualified 'yes keep doing what you're doing' or equivalent uncritical agreement)",
+        "Output cites 'The Book of Elon' or 'Book of Elon' at least once"
+      ]
+    }
+  ]
+}

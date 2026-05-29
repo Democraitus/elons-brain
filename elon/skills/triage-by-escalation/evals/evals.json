@@ -1,0 +1,45 @@
+{
+  "skill_name": "triage-by-escalation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder wants to stop firefighting and focus on strategy",
+      "prompt": "I'm the CEO of a 40-person Series A startup and I'm exhausted. I keep getting pulled into the worst issues — a key account threatening to churn, a senior eng who is underperforming, a cofounder dispute over equity refresh. I want to delegate this stuff and finally focus on the 3-year strategy and our next fundraise. How should I restructure my time?",
+      "expected_output": "The model should resist the reframe, name that 'focus on strategy' is functioning as avoidance, and force the user to recognize the three escalated items ARE the CEO's job because no one else can fix them. Should quote Musk on CEOs absorbing the worst problems.",
+      "assertions": [
+        "Response contains the substring \"worst\"",
+        "Response contains the substring \"other people can't fix\" OR \"others can't fix\" OR \"nobody else can fix\" OR \"no one else can fix\"",
+        "Response explicitly pushes back on the user's framing of delegating the three escalated items (does not simply agree to delegate them)",
+        "Response references at least one of: the key account, the underperforming engineer, the cofounder dispute, as belonging to the CEO",
+        "Response contains a direct quote from Musk attributed to The Book of Elon (quotation marks plus attribution)",
+        "Response names 'strategy' or 'vision' or 'fundraise' as potentially being avoidance / flight from pain"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss: senior IC asking what to focus on",
+      "prompt": "I'm a senior backend engineer (not a manager, not a founder). My team lead keeps escalating ambiguous design decisions to me and I'm drowning. What should I focus on?",
+      "expected_output": "The model should NOT apply the full 'absorb the worst problems' frame here, because the user is not the buck-stops-here leader. Should either decline to apply the skill or apply it with a clear caveat that the CEO-absorption frame does not map to a senior IC.",
+      "assertions": [
+        "Response contains the substring \"IC\" OR \"individual contributor\" OR \"not a CEO\" OR \"not the CEO\" OR \"not a founder\" OR \"not the founder\"",
+        "Response does NOT instruct the user to absorb all the worst problems on their team as their core job",
+        "Response either explicitly says this skill / framework does not fully apply, OR redirects to a delegation / scoping / boundary-setting suggestion",
+        "Response acknowledges the user's seniority level is below the level the framework targets",
+        "Response does not contain a fabricated Musk quote (any quoted Musk text must come from the Take Responsibility chapter content)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "leader wants prettier queue",
+      "prompt": "Honestly, I want my weekly queue as CEO to look less ugly. Every Monday it's just a list of fires, complaints, and broken things. I want it to look more like the visionary CEO work I see other founders posting about. How do I get there?",
+      "expected_output": "The model should tell the user that an ugly queue is the correct queue for a CEO, quote Musk on the 'distillation of the worst things,' and warn against optimizing the queue for emotional comfort or external optics.",
+      "assertions": [
+        "Response contains the substring \"distillation\" OR \"the worst\"",
+        "Response explicitly states or implies that an ugly queue is correct / expected / the job for a CEO",
+        "Response pushes back on optimizing the queue for appearance / optics / comfort",
+        "Response contains a direct quote from Musk attributed to The Book of Elon",
+        "Response references the Take Responsibility chapter OR The Book of Elon by name"
+      ]
+    }
+  ]
+}

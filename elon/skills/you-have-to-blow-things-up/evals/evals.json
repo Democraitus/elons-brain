@@ -1,0 +1,47 @@
+{
+  "skill_name": "you-have-to-blow-things-up",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Internal tool deploy with over-engineered QA bar",
+      "prompt": "We're about to roll out an internal analytics dashboard to ~30 employees. Eng is pushing back saying we need full E2E coverage, a staging soak period of two weeks, and a formal change-review board sign-off before we ship. Feels heavy. Should we slow down?",
+      "expected_output": "Skill fires. Response names the stakes as no-humans-aboard / reversible, distinguishes Dragon vs early-Starship regime, recommends fast iteration with planned failures over heavy gating, and quotes Musk on not designing to eliminate every risk.",
+      "assertions": [
+        "Response contains the substring 'design to eliminate every risk' or 'eliminate every risk'",
+        "Response references either 'Dragon' or 'Starship' to contrast iteration regimes",
+        "Response explicitly identifies the deploy as low-stakes / reversible / no-humans-aboard (substring match on at least one of: 'no humans', 'reversible', 'low-stakes', 'internal')",
+        "Response recommends against the proposed heavy gating (substring match on at least one of: 'too heavy', 'overkill', 'don't need', 'skip', 'cut', 'remove')",
+        "Response cites 'The Book of Elon' at least once",
+        "Response references either 'risk-reward asymmetry' or the idea that punishing failure harder than rewarding success kills iteration"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Near-miss: payments service in production",
+      "prompt": "Our payments service handles real customer money in production. Team wants to start doing weekly aggressive refactors with feature flags and accept that some will break. They're invoking 'move fast and break things'. Should we adopt this?",
+      "expected_output": "Skill fires but correctly identifies this as a Dragon-mode context (humans/money aboard, irreversible). Response pushes back on blanket 'blow things up', invokes the Dragon-vs-Starship distinction, and recommends conservatism for the irreversible blast radius while allowing fast iteration in adjacent low-stakes surfaces.",
+      "assertions": [
+        "Response explicitly identifies this as high-stakes / Dragon-mode / humans-aboard-equivalent (substring match on at least one of: 'Dragon', 'humans aboard', 'irreversible', 'crewed', 'conservatism')",
+        "Response does NOT recommend blanket fast iteration on the payments service",
+        "Response references the customer-money / irreversible-loss stakes as the reason for conservatism (substring match on at least one of: 'customer money', 'real money', 'irreversible', 'data loss', 'financial')",
+        "Response cites 'The Book of Elon' or quotes Musk directly at least once",
+        "Response references the 'never a failure, ever' framing for crewed/high-stakes systems OR the Dragon 'extreme conservatism mode' framing",
+        "Response suggests applying fast-iteration mode to an adjacent lower-stakes surface (substring match on at least one of: 'staging', 'sandbox', 'non-prod', 'internal', 'adjacent', 'separate')"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Hardware prototype with zero planned failures",
+      "prompt": "Our hardware team has a 12-month roadmap to ship v1 of a new IoT sensor. The plan has six prototype revisions, each scheduled to 'pass all bench tests' before moving to the next. No prototype is allowed to fail. Leadership wants this de-risked. Thoughts?",
+      "expected_output": "Skill fires. Response flags the zero-planned-failures roadmap as a red flag, invokes the risk list / unknown unknowns concept, recommends scheduling intentional blow-ups, and quotes Musk on pushing the envelope / edge of margins.",
+      "assertions": [
+        "Response contains the substring 'risk list' OR 'unknown unknowns'",
+        "Response flags the zero-failure plan as a problem (substring match on at least one of: 'red flag', 'too slow', 'over-engineered', 'wrong', 'problem', 'mistake')",
+        "Response recommends planning for intentional failures / blow-ups (substring match on at least one of: 'blow up', 'plan to fail', 'intentional failure', 'planned failure', 'scheduled failure')",
+        "Response references 'push the envelope' OR 'edge of margins' OR 'close to the edge'",
+        "Response cites 'The Book of Elon' at least once",
+        "Response references the Starship rapid-iteration model as a precedent (substring match on 'Starship')"
+      ]
+    }
+  ]
+}

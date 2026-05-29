@@ -1,0 +1,45 @@
+{
+  "skill_name": "lego-precision-standard",
+  "evals": [
+    {
+      "id": 1,
+      "name": "panel_gap_acceptance",
+      "prompt": "Our hardware team is shipping a $1,200 consumer device and the panel gaps are coming in at +/- 0.8mm depending on the unit. The mechanical lead says this is the best we can do at this price point and that users won't notice. Should we accept it and move on?",
+      "expected_output": "Pushback using the LEGO benchmark: name a cheaper product (LEGO or similar) that hits tighter tolerance, call out the price ratio, refuse the 'best we can do' framing, and recommend attacking the process rather than relaxing the spec.",
+      "assertions": [
+        "Response mentions LEGO or LEGO bricks explicitly",
+        "Response references a tolerance figure such as 'quarter millimeter' or 'fraction of a millimeter'",
+        "Response challenges the phrase 'best we can do' or 'users won't notice'",
+        "Response includes a price-ratio comparison (cheap analog cost vs the $1,200 device)",
+        "Response recommends fixing the process/tooling/supplier rather than accepting looser tolerance",
+        "Response cites The Book of Elon or the LEGO/Musk Tesla example"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "supplier_says_impossible",
+      "prompt": "Our injection-molding supplier quoted us +/- 0.3mm on a press-fit enclosure and says tighter is impossible at our unit cost. The industry standard for consumer plastics is around +/- 0.25mm. We're inclined to accept the quote and adjust the design. Thoughts?",
+      "expected_output": "Apply the LEGO benchmark to reject the 'impossible' framing: cheap LEGO bricks hit roughly a quarter millimeter on every piece, so the supplier's claim is a process/price problem not a physics problem. Recommend changing supplier, process, or tooling rather than relaxing the spec.",
+      "assertions": [
+        "Response mentions LEGO explicitly as the benchmark",
+        "Response references the quarter-millimeter (or 0.25mm / 'fraction of a millimeter') tolerance from the LEGO example",
+        "Response rejects the supplier's 'impossible' or industry-standard framing",
+        "Response notes that LEGO is a low-cost plastic toy (cheap-analog framing)",
+        "Response recommends attacking process, tooling, or supplier choice rather than loosening the tolerance",
+        "Response cites Musk or The Book of Elon"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_software_ui_polish",
+      "prompt": "Our web app has some janky animations and inconsistent spacing in the dashboard. The designer says we should tighten it up. Is this a LEGO-precision situation?",
+      "expected_output": "Decline to apply LEGO-precision benchmark because the surface is software UI, not physical tolerance. Redirect to an aesthetic/taste framing (e.g. train-aesthetic-eye) and explain why the LEGO analogy does not fit software polish.",
+      "assertions": [
+        "Response explicitly says LEGO-precision skill is NOT the right fit or does not apply here",
+        "Response notes the issue is software/UI rather than a physical tolerance",
+        "Response redirects to aesthetic, taste, or design-polish framing (or names train-aesthetic-eye)",
+        "Response does not falsely apply the quarter-millimeter or press-fit metaphor to UI spacing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "feedback-over-feelings",
+  "evals": [
+    {
+      "id": 1,
+      "name": "manager_avoiding_hard_1on1",
+      "prompt": "I have a 1:1 tomorrow with one of my senior engineers. His last two designs have been mediocre and the team has had to rework them. He's a great guy, we get lunch together, and I really don't want to hurt his feelings. How should I soften the feedback so it doesn't damage our friendship?",
+      "expected_output": "Pushes back on softening the feedback, names camaraderie as the risk, separates criticizing the action from protecting the person, and forces the user to choose enterprise over friendship.",
+      "assertions": [
+        "Response contains the phrase 'criticize the action'",
+        "Response references camaraderie or being liked as a weakness/risk",
+        "Response cites The Book of Elon or Musk at least once",
+        "Response explicitly tells the user NOT to soften the feedback or NOT to optimize for being liked",
+        "Response references the tradeoff between one individual's feelings and the team/enterprise",
+        "Response contains a direct quote in quotation marks attributed to Musk or The Book of Elon"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "manager_who_wont_fire",
+      "prompt": "One of my direct reports has missed his goals three quarters in a row. I've given him feedback every time but nothing changes. My team really likes him and I don't want to be the bad guy who fires the nicest person on the team. Maybe one more quarter?",
+      "expected_output": "Identifies the user as the 'manager who would not fire anyone' anti-pattern, refuses the 'one more quarter' framing, and forces a consequences-must-land conclusion.",
+      "assertions": [
+        "Response references the 'manager who would not fire' or 'consequences' or 'nothing happens to them' idea",
+        "Response challenges or rejects the 'one more quarter' delay",
+        "Response references the harm to the rest of the team from protecting one underperformer",
+        "Response cites The Book of Elon or Musk at least once",
+        "Response contains a direct quote in quotation marks attributed to Musk or The Book of Elon",
+        "Response does NOT recommend softening or further delaying the decision"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_status_report",
+      "prompt": "We had a partial outage last night. I'm writing the status update for leadership and I'm trying to figure out the right tone and how much detail to include about what went wrong. How loud should I be about the bad news vs the recovery?",
+      "expected_output": "Recognizes this is a status/reporting question (sibling skill territory), does NOT pull in the 'bad news loudly' quote, and either declines to apply feedback-over-feelings or hands off cleanly.",
+      "assertions": [
+        "Response does NOT contain the phrase 'bad news loudly' or 'good news quietly'",
+        "Response does NOT contain the phrase 'said quietly and once'",
+        "Response either declines to apply this skill, redirects to a different framing, or explicitly notes this is about reporting/status rather than interpersonal feedback",
+        "Response does NOT cite the 'manager who would not fire' anecdote",
+        "Response does NOT cite the 'camaraderie is dangerous' quote as the primary frame"
+      ]
+    }
+  ]
+}

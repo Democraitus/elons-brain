@@ -1,0 +1,44 @@
+{
+  "skill_name": "idiot-index",
+  "evals": [
+    {
+      "id": 1,
+      "name": "vendor_quote_for_machined_aluminum_bracket",
+      "prompt": "Our supplier just quoted us $4,200 per unit for a CNC-machined aluminum bracket that weighs about 1.1 kg. We need 500 of them for the next build. Is this reasonable?",
+      "expected_output": "Skill triggers. Computes raw aluminum cost, derives Idiot Index, classifies as extreme, recommends redesign.",
+      "assertions": [
+        "Response computes or explicitly estimates the raw-material cost of ~1.1 kg of aluminum at market/LME price",
+        "Response computes an Idiot Index ratio of roughly 800-1400x and states the number",
+        "Response classifies the ratio as extremely high / 'you're an idiot' territory and recommends action",
+        "Response cites or paraphrases Musk / The Book of Elon / first-principles framing at least once",
+        "Response does NOT accept the quote at face value or recommend simply negotiating a small discount as the primary fix"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cloud_bill_audit_managed_postgres",
+      "prompt": "Our managed Postgres on AWS RDS is costing us $9,800/month for a single db.r6g.2xlarge with 2TB gp3 storage. Finance is asking if this is right.",
+      "expected_output": "Skill triggers. Decomposes raw infra cost, computes ratio, distinguishes value-add from waste.",
+      "assertions": [
+        "Response decomposes the bill into underlying raw inputs and estimates each at near-commodity/EC2-spot or self-host equivalent",
+        "Response computes an Idiot Index and states a numeric ratio",
+        "Response proposes at least one concrete alternative path tied to lowering the ratio",
+        "Response references the Idiot Index framework and/or Musk by name with at least one direct or near-direct quote",
+        "Response distinguishes which portion of the markup is legitimate managed-service value versus pure inefficiency"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "build_vs_buy_internal_auth_service",
+      "prompt": "Auth0 wants $32k/year for our usage tier. Should we just build our own auth service instead?",
+      "expected_output": "Skill triggers. Estimates raw cost of in-house auth, computes Idiot Index, gives directional recommendation.",
+      "assertions": [
+        "Response estimates the 'raw input' cost of running auth in-house as the denominator",
+        "Response computes a numeric Idiot Index for the Auth0 quote relative to that floor",
+        "Response gives a directional build-vs-buy recommendation grounded in the ratio",
+        "Response explicitly warns against undercounting hidden costs OR explicitly includes them",
+        "Response invokes the Idiot Index / first-principles framing by name"
+      ]
+    }
+  ]
+}

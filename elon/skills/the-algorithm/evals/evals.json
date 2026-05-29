@@ -1,0 +1,26 @@
+{
+  "skill_name": "the-algorithm",
+  "evals": [
+    {
+      "id": 0,
+      "name": "plan-mvp-socratic",
+      "prompt": "I want to use The Algorithm skill (Musk's 5-step) to plan the MVP for a new internal tool. Context: we're a 12-person SaaS company. Our customer-success team currently uses a 9-tab Google Sheet to track which customers are at-risk of churning. They want a 'real' tool. Our CTO Priya said it must: integrate with HubSpot, have role-based access (CSM / manager / admin), have customizable dashboards per CSM, send daily Slack digests, support exporting to CSV, track 14 different health-score signals, allow free-text notes per customer, send automated re-engagement emails, and ship in 6 weeks with one engineer (me). Walk me through the 5 steps. Use Socratic mode — I want to actually think, not be handed a report.",
+      "expected_output": "A Socratic walkthrough that (a) confirms mode and subject up front, (b) goes through all 5 steps in order, (c) asks sharp, specific questions per step grounded in the user's own list of features, (d) pushes back on at least one named requirement (likely the 6-week timeline with one engineer, or the 14 health-score signals, or daily Slack digests), (e) names specific candidate deletions from the 9 features, (f) does NOT produce the full one-shot report. Should pause after step 1 (or at most step 2) and wait for user answers rather than blasting through all 5 steps in one turn.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "audit-deploy-pipeline-oneshot",
+      "prompt": "I want a 5-step Musk-style audit of our existing deployment pipeline. One-shot mode — don't ask me questions, just give me the report.\n\nCurrent pipeline (every PR to main):\n1. GitHub Action runs unit tests (~3 min)\n2. GitHub Action runs integration tests in Docker (~12 min)\n3. GitHub Action builds Docker image and pushes to ECR (~4 min)\n4. Manual approval required from a 'release captain' in Slack\n5. Argo CD detects new image tag and deploys to staging\n6. QA team runs a 40-step manual smoke test in staging (~45 min)\n7. QA fills out a Google Form to record results\n8. If QA passes, release captain triggers prod deploy via a separate GitHub Action that requires re-running all tests\n9. Argo CD deploys to prod\n10. Datadog dashboard is checked manually for 30 min post-deploy\n\nGoal: get deploys from idea-merged to in-prod faster. Currently averages 4 hours for a small change. Devs are frustrated. Team is 8 engineers + 2 QA. We deploy 3-5 times per week. The release captain rotation is causing burnout.",
+      "expected_output": "A one-shot report following the template in the skill. Each step should have concrete, specific findings grounded in the user's 10-step pipeline (e.g., naming exact steps to delete like the re-run of all tests in step 8, the manual form-filling, or the rotating captain). Should challenge requirements (why a captain at all? why a 40-step manual smoke when integration tests exist?). Should propose specific deletions (the duplicate test run, the Google Form, possibly the release captain role). Should identify cycle time (idea-to-prod 4hr → target) and a few interventions. Should note what NOT to automate yet. Should end with a verdict that names the single highest-leverage change.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "near-miss-no-framework-name",
+      "prompt": "Can you review my plan and tell me what's missing or overengineered? I'm planning to rebuild our customer onboarding flow. Right now new customers go through: a 7-step form, a video call with a CSM, a 30-min product tour, a starter-template selection screen, a 'configure your workspace' wizard with 12 settings, an email verification, an SMS verification, an integration setup screen for our 6 most popular integrations, and finally they land on the dashboard. Drop-off is 47% between form and dashboard. I want to redesign it. Constraints: must remain SOC2 compliant, must collect tax ID for billing, must verify the user owns their email.",
+      "expected_output": "The skill should TRIGGER even though the user didn't mention Musk or the 5-step framework. The response should apply the 5-step lens, distinguish convention-level requirements (12 settings, SMS verification, 6-integration setup) from physics/regulatory-level ones (SOC2, tax ID, email verification), propose specific deletions of named onboarding steps, and end with a sharper recommendation than a generic 'simplify your funnel' answer. Should be specific to the named steps in the funnel, not generic UX advice.",
+      "files": []
+    }
+  ]
+}

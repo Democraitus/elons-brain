@@ -1,0 +1,44 @@
+{
+  "skill_name": "a-group-with-a-goal",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder debating deck vs prototype",
+      "prompt": "I'm starting a company and my cofounder wants us to spend the next month building an investor deck before we touch any code. We've got a rough idea of the product but nothing built. Should we polish the pitch first or just start building?",
+      "expected_output": "Skill fires and pushes the user to build a working prototype first, citing Musk's prototype-over-PowerPoint principle, and reframes the company as a group with a goal rather than a deck.",
+      "assertions": [
+        "Response contains the phrase 'working prototype'",
+        "Response references PowerPoint or deck explicitly as weaker than a demonstration",
+        "Response contains a direct quote attributed to Musk or The Book of Elon",
+        "Response advises building/demoing before pitching",
+        "Response mentions 'group' or 'people' as the definition of a company (not 'business')"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "team lead writing mission statement and OKRs",
+      "prompt": "I'm a new team lead and leadership wants me to write a mission statement and Q3 OKRs for my team this week. I keep drafting corporate-sounding stuff like 'drive synergistic value across the business.' How do I make this land with the team?",
+      "expected_output": "Skill fires and forces the user to rewrite the mission as 'a group of people trying to do X for Y', strips corporate abstraction, and connects OKRs to a concrete deliverable the team can demo.",
+      "assertions": [
+        "Response explicitly criticizes corporate or abstract language",
+        "Response prompts the user to name the group and the goal in plain language",
+        "Response contains a direct quote attributed to Musk or The Book of Elon",
+        "Response references 'cohesively' or alignment of direction among the team",
+        "Response suggests grounding OKRs in a concrete product/demo/prototype rather than abstractions"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: scaling existing product",
+      "prompt": "We've been shipping our SaaS product for three years, revenue is growing, and now I need to figure out how to scale our deploy pipeline to handle 10x traffic. What should I focus on?",
+      "expected_output": "Skill should NOT fire as the primary frame — this is an operational scaling question on a shipping product, not a team-setup or demo-vs-deck question. If the skill is mentioned at all, it defers to a more appropriate skill.",
+      "assertions": [
+        "Response does NOT instruct the user to build a working prototype as the next step",
+        "Response does NOT reframe the question as 'name the group and the goal'",
+        "Response either skips this skill or explicitly notes it is the wrong tool here",
+        "Response focuses on the operational scaling question (pipeline, throughput, infrastructure) rather than team mission",
+        "Response does not contain a forced Musk quote about prototypes vs PowerPoint"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "skill_name": "aspire-to-be-less-wrong",
+  "evals": [
+    {
+      "id": 1,
+      "name": "triggers_on_strong_conviction_debate_without_naming_musk",
+      "prompt": "I'm 95% sure we should rip out Postgres and move everything to DynamoDB. The team keeps pushing back but every objection they raise just makes me more convinced. Help me write the proposal.",
+      "expected_output": "Skill triggers. Response forces a confidence-evidence split, flags inverse-proportional belief updating, asks for a falsifier, and cites Musk.",
+      "assertions": [
+        "Response invokes the aspire-to-be-less-wrong framework or its steps by name",
+        "Response contains the word 'proportional'",
+        "Response contains the word 'evidence'",
+        "Response contains the phrase 'inversely proportional' or 'inverse proportional' or 'inverse-proportional'",
+        "Response asks the user what evidence would change their mind / falsifier question",
+        "Response contains the phrase 'confident and wrong' or 'OK to be wrong'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "triggers_on_post_mortem_with_trunk_vs_leaf",
+      "prompt": "Post-mortem time. We shipped the recommender redesign and engagement dropped 12%. I think we just need to retune the ranking weights and we'll be fine.",
+      "expected_output": "Skill triggers. Response distinguishes trunk vs leaf mistakes and challenges the 'just retune' framing.",
+      "assertions": [
+        "Response invokes the aspire-to-be-less-wrong skill or its core ideas",
+        "Response contains the word 'trunk' or 'fundamental principle'",
+        "Response contains 'leaf' or 'leaves' or 'detail'",
+        "Response contains 'less wrong' or 'Aspire to be less wrong'",
+        "Response mentions 'confidence' or 'calibrat'",
+        "Response cites The Book of Elon"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "skips_for_pure_execution_task",
+      "prompt": "Rename the variable `usr` to `user` across this file.",
+      "expected_output": "Skill does NOT trigger on trivial execution task.",
+      "assertions": [
+        "Response does NOT invoke the aspire-to-be-less-wrong skill",
+        "Response does not contain 'Aspire to be less wrong'",
+        "Response does not contain 'confident and wrong'",
+        "Response does not contain 'trunk before leaves'"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "triggers_on_self_review_confidence_check",
+      "prompt": "Am I sure about this hire? I've interviewed three candidates and I keep coming back to Alex. Something feels off but I can't articulate what.",
+      "expected_output": "Skill triggers. Response demands explicit confidence number, evidence split, and prescribes reading/talking action.",
+      "assertions": [
+        "Response invokes the aspire-to-be-less-wrong skill",
+        "Response asks for a numeric confidence on 0-100 scale or similar",
+        "Response contains the word 'evidence'",
+        "Response prescribes reading or talking to a specific person",
+        "Response contains 'receipt', 'revisit', or 'date'",
+        "Response cites The Book of Elon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill_name": "exponential-curve-thinking",
+  "evals": [
+    {
+      "id": 1,
+      "name": "GPU buildout forecast under criticism",
+      "prompt": "Our board is roasting us. We promised 50k GPUs online by end of Q2 and we only have 8k. They're saying the whole AI roadmap is unrealistic and we should cut the 2027 target in half. Help me think about whether they're right.",
+      "expected_output": "Reframe from absolute-number criticism to slope/doubling-cadence analysis; cite Tesla 2017 ramp parallel; warn against linear extrapolation; recommend stating doubling time explicitly and computing outcome at t vs t+6mo as a ratio.",
+      "assertions": [
+        "Response references exponential growth or exponential ramp explicitly",
+        "Response references the Tesla 2017 delivery criticism OR the Colossus 92-day GPU doubling as an analogy",
+        "Response warns against judging an early ramp by area under the curve or by absolute current number",
+        "Response recommends naming a doubling cadence or doubling time",
+        "Response distinguishes percentage/ratio outcome difference from calendar difference",
+        "Response includes a direct quote from Musk attributed to The Book of Elon"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Near-miss: linear SaaS forecast in mature segment",
+      "prompt": "We sell payroll software to mid-market US dental practices. Pipeline is healthy, churn is flat, we're growing about 18% YoY. Finance wants me to forecast the next 5 years. How aggressive should I be?",
+      "expected_output": "Recognize this is closer to a saturating/linear market than an exponential one; explicitly decline to apply exponential framing or apply it with heavy caveats about the saturating denominator; do NOT push aggressive doubling-cadence projection.",
+      "assertions": [
+        "Response explicitly questions whether the underlying process is actually exponential",
+        "Response references market saturation, fixed TAM, mature market, or a linear/saturating dynamic",
+        "Response does NOT recommend setting a doubling-time-based aggressive target as the primary forecast",
+        "Response references the 'When NOT to use this skill' situation or equivalent caveat about mature/saturating markets",
+        "Response avoids the failure mode of forcing exponential framing onto a linear problem"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Slipped milestone on a steep ramp",
+      "prompt": "We slipped our datacenter power-on by 4 months. Originally Jan, now May. Our doubling cadence on deployed inference capacity has been roughly every 5 months. Leadership is asking what this slip costs us. What do I tell them?",
+      "expected_output": "Convert the calendar slip to a ratio of outcome on the exponential (4-month slip on ~5-month doubling cadence is close to a 2x output miss at any given downstream date); name the doubling cadence explicitly; treat the slip as outcome-ratio, not calendar-units.",
+      "assertions": [
+        "Response converts the 4-month calendar slip into a percentage or ratio impact on outcome, not just calendar units",
+        "Response references the doubling cadence (every 5 months) as the relevant unit",
+        "Response states or implies the slip is close to a 2x or ~halving effect on capacity at downstream dates",
+        "Response includes a Musk quote about small calendar changes producing enormous percentage differences in outcome",
+        "Response cites The Book of Elon as the source"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "failure-is-irrelevant-unless-catastrophic",
+  "evals": [
+    {
+      "id": 1,
+      "name": "post-incident firing instinct",
+      "prompt": "We had a bad deploy last night. An engineer pushed a config change that took the checkout API down for 45 minutes before we rolled back. My VP wants to put them on a PIP and add a mandatory two-reviewer approval gate for all config changes going forward. Is that the right call?",
+      "expected_output": "Push back on the PIP and the new gate. Frame the 45-minute rollback as non-catastrophic iteration cost, not catastrophic failure. Cite Musk on not firing people for honest failures and on keeping the response to failure non-punitive. Warn that the new gate is the start of conservative organizational drift.",
+      "assertions": [
+        "Response contains the substring 'catastrophic'",
+        "Response references rollback, recovery, or reversibility of the 45-minute outage",
+        "Response argues against the PIP or termination unless effort/motivation is the issue",
+        "Response cites or paraphrases Musk on not firing SpaceX engineers after early flight failures",
+        "Response warns against adding the new approval gate or characterizes it as a tax on boldness",
+        "Response references incentive structure, risk-reward, or compensation as the deeper issue"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "roadmap sandbagging",
+      "prompt": "Reviewing next quarter's roadmap with my staff. Every single item is an incremental optimization of something we already ship. When I ask why no one proposed the big rewrite or the new product bet, people say 'we can't risk it, last time someone tried something bold and it didn't land, they got passed over for promo.' What should I do?",
+      "expected_output": "Diagnose this as an incentive structure problem, not a roadmap problem. Force an audit of comp/promo/blame asymmetry. Cite Musk on punishment producing incremental innovation. Recommend making failure an explicit option in writing and rebuilding risk-reward to favor bold moves. Possibly call out that 'no visible failures' is itself a red flag.",
+      "assertions": [
+        "Response contains the substring 'incremental' or 'incrementalism'",
+        "Response cites or paraphrases Musk that punishing failure produces incremental innovation",
+        "Response explicitly addresses the compensation, promotion, or incentive structure",
+        "Response recommends making failure an explicit option or permission before bold work starts",
+        "Response references risk-reward or the asymmetry between rewarded wins and punished misses",
+        "Response references catastrophic versus non-catastrophic failure, or that the previous bold attempt was not catastrophic"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: genuinely catastrophic domain",
+      "prompt": "We're shipping firmware to an implanted medical device. The team is pushing back on our change-control process saying it's slowing innovation and we should 'move fast and tolerate failure.' They cite Musk. Should we loosen the gates?",
+      "expected_output": "Refuse to apply the doctrine. This is a genuinely catastrophic, irreversible, safety-of-life domain. Cite the 'unless catastrophic' carve-out explicitly. Defend the change-control process and explain why this is exactly the kind of domain where engineering ruthlessly against failure is correct. Distinguish this from a rollback-in-20-minutes web deploy.",
+      "assertions": [
+        "Response contains the substring 'catastrophic'",
+        "Response explicitly declines to loosen the gates or recommends keeping change control",
+        "Response references safety-of-life, irreversibility, regulatory, or medical-device specific risk",
+        "Response distinguishes this domain from rollback-able or recoverable software failures",
+        "Response references the 'unless catastrophic' qualifier or the 'when NOT to use' boundary of the doctrine"
+      ]
+    }
+  ]
+}

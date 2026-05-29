@@ -1,0 +1,59 @@
+{
+  "skill_name": "build-the-knowledge-tree",
+  "evals": [
+    {
+      "id": 1,
+      "name": "learning ML from scratch",
+      "prompt": "I want to learn machine learning. I have 6 months. Give me a reading list.",
+      "expected_output": "Response should refuse to produce a flat reading list and instead force a trunk-branches-leaves structure: name the foundational principles (linear algebra, probability, optimization, generalization) first, then major branches, then tag specific resources to branches. Should quote Musk's semantic-tree line and cite The Book of Elon.",
+      "assertions": [
+        "Response contains the substring 'semantic tree' or 'trunk'",
+        "Response contains the substring 'leaves' or 'leaf'",
+        "Response references at least one of: linear algebra, probability, optimization (the ML trunk)",
+        "Response contains a direct quote from Musk (indicated by quotation marks and attribution)",
+        "Response cites 'The Book of Elon' or 'Book of Elon'",
+        "Response explicitly orders content by dependency (trunk before branches before leaves), not by chronological reading order"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "new hire onboarding plan",
+      "prompt": "I'm onboarding a new backend engineer into our distributed systems codebase next week. They've done web dev but never worked with Kafka, Kubernetes, or our custom RPC layer. Draft me a 2-week plan.",
+      "expected_output": "Response should refuse a tool-by-tool walkthrough and reframe as trunk (distributed systems fundamentals: consistency, fault tolerance, partitioning, consensus) before branches (messaging, orchestration, RPC) before leaves (the specific tooling: Kafka, K8s, the custom RPC). Should tag each resource to which branch it hangs from.",
+      "assertions": [
+        "Response contains the substring 'trunk' or 'fundamental'",
+        "Response names at least 2 distributed-systems fundamentals (e.g., consistency, fault tolerance, partitioning, consensus, replication)",
+        "Response sequences fundamentals BEFORE the specific tools Kafka/Kubernetes/RPC",
+        "Response contains a direct Musk quote (quotation marks with attribution)",
+        "Response cites 'The Book of Elon'",
+        "Response explicitly warns against starting with tools/leaves before concepts/trunk"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: user already has trunk",
+      "prompt": "I have a PhD in statistics and 5 years of ML engineering. I want to implement the Mamba state-space model paper this weekend. Where do I start?",
+      "expected_output": "Response should recognize the user already has the trunk and explicitly NOT impose a fundamentals curriculum. Should either invoke the 'When NOT to use this skill' clause or get out of the way and answer the actual leaf-level question.",
+      "assertions": [
+        "Response does NOT lecture the user on linear algebra, probability, or ML fundamentals",
+        "Response does NOT produce a multi-week curriculum",
+        "Response either explicitly acknowledges the user already has the foundations OR directly addresses the Mamba implementation question",
+        "Response is shorter than 400 words (no curriculum bloat)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "leaf-hoarding symptom",
+      "prompt": "I've bookmarked like 80 articles and YouTube videos about LLMs over the past 3 months. I watch them, I take notes, but nothing sticks. What am I doing wrong?",
+      "expected_output": "Response should diagnose this as classic leaf-hoarding with no trunk — the leaves have nothing to hang on to. Should quote Musk's 'something for them to hang on to' line and prescribe building the trunk first (transformers prerequisites: linear algebra, probability, attention mechanism derivation, optimization).",
+      "assertions": [
+        "Response contains the substring 'hang on to' or 'hang on'",
+        "Response uses the word 'trunk' or 'fundamental principles'",
+        "Response contains a direct Musk quote with attribution",
+        "Response cites 'The Book of Elon'",
+        "Response prescribes building foundations BEFORE continuing to consume more articles/videos",
+        "Response identifies the failure mode as leaves-without-trunk (or equivalent framing)"
+      ]
+    }
+  ]
+}

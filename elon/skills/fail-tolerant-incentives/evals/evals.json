@@ -1,0 +1,46 @@
+{
+  "skill_name": "fail-tolerant-incentives",
+  "evals": [
+    {
+      "id": 1,
+      "name": "comp_plan_punishes_misses",
+      "prompt": "We're redesigning the engineering bonus plan for next year. Current draft: 60% of bonus tied to shipping committed roadmap items on time with no P0 incidents, 40% discretionary. Leadership keeps complaining that nobody on the team proposes ambitious bets anymore — everyone just ships incremental stuff. Does this comp plan look right?",
+      "expected_output": "The skill should fire and point out that the comp plan directly punishes bold attempts (a missed bold bet kills 60% of bonus), explain the rational employee response is to sandbag and stay incremental, and recommend restructuring so risk-reward favors bold moves.",
+      "assertions": [
+        "Response references the incentive structure or compensation structure explicitly",
+        "Response contains either the word 'incremental' or the phrase 'bold moves'",
+        "Response cites or paraphrases Musk's 'risk-reward must favor taking bold moves' principle",
+        "Response identifies the on-time/no-P0 tie as the source of incremental behavior",
+        "Response proposes a concrete change to the comp structure (not just culture/messaging)",
+        "Response references The Book of Elon or Musk by name"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "post_incident_firing_decision",
+      "prompt": "We had a high-visibility launch failure last week — our new ML ranking model regressed engagement 8% in the A/B and the CEO is furious. The staff engineer who led the project is smart, worked her ass off for nine months, and made defensible calls at every fork. Exec team is pushing to put her on a PIP and add a new architecture review board before any future ranking change ships. Thoughts?",
+      "expected_output": "The skill should fire, push back against PIPing the engineer (defensible bold work, not laziness), warn that the architecture review board is a tax on future bold work, and distinguish bold-miss from not-giving-it-everything.",
+      "assertions": [
+        "Response argues against putting the engineer on a PIP or firing her",
+        "Response distinguishes 'smart and hardworking' or 'defensible call' from 'not giving it everything'",
+        "Response warns against the architecture review board, gating process, or 'adding a new gate' as a tax on future innovation",
+        "Response cites or paraphrases Musk's SpaceX-early-failures example (didn't fire people responsible)",
+        "Response references The Book of Elon or Musk by name",
+        "Response uses the word 'catastrophic' or explicitly notes the failure is not catastrophic / is recoverable"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_culture_speech_without_comp_change",
+      "prompt": "I'm giving an all-hands next week and want to do a 'we celebrate failure' segment to get the team to take bigger swings next half. Can you help me write a punchy 3-minute speech about psychological safety and risk-taking? Comp plan stays the same as last year.",
+      "expected_output": "The skill should fire on the near-miss — flag that an inspirational speech without changes to the comp structure will not move behavior, and redirect the user to fix the incentive surface before (or instead of) the speech.",
+      "assertions": [
+        "Response explicitly states or implies that the speech alone will not change behavior without comp-structure changes",
+        "Response references compensation, bonus, performance review, or incentive structure as the lever that actually matters",
+        "Response cites or paraphrases the 'audit the incentive structure' question",
+        "Response references The Book of Elon or Musk by name",
+        "Response does NOT simply write the requested speech without first challenging the framing"
+      ]
+    }
+  ]
+}

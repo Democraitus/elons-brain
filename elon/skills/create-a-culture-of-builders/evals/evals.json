@@ -1,0 +1,44 @@
+{
+  "skill_name": "create-a-culture-of-builders",
+  "evals": [
+    {
+      "id": 1,
+      "name": "promotion ladder debate",
+      "prompt": "We're rewriting our engineering career ladder. The current setup tops out at Staff Engineer for ICs, but managers can keep climbing through Director, VP, etc. with much higher pay. Should we just accept that managers earn more, since they have more responsibility?",
+      "expected_output": "A pushy contrarian response that rejects manager-over-IC pay as upside-down culture, cites Musk's 'environment where great engineers can flourish', recommends a dual ladder where top IC out-earns top manager, and frames builders as the highest-status role.",
+      "assertions": [
+        "Response mentions 'builder' or 'builders' or 'making' or 'IC' as the role that should be rewarded most",
+        "Response references or quotes Musk / The Book of Elon at least once",
+        "Response explicitly recommends that top IC compensation should match or exceed manager compensation, or recommends a dual ladder",
+        "Response challenges the user's premise rather than agreeing that managers should earn more by default",
+        "Response contains the phrase 'exceptional' or references 'passing grade' in the context of the performance bar"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "should we keep the B-player",
+      "prompt": "We have an engineer who's been here three years. Not a star, not a disaster — solidly meets expectations every review. Manager wants to keep them because they're reliable and the team likes them. Headcount is tight. Thoughts?",
+      "expected_output": "A direct response that treats 'meets expectations' as not good enough, invokes 'small group of technically strong beats large group of moderate', flags camaraderie/likability as a culture risk, and pushes toward letting the person go (or a clear path to exceptional) rather than retaining out of comfort.",
+      "assertions": [
+        "Response contains the phrase 'small group' or quotes/paraphrases 'small group of technically strong people will always beat a large group of moderately strong people'",
+        "Response challenges 'meets expectations' or 'reliable' as a sufficient bar",
+        "Response references Musk or The Book of Elon at least once",
+        "Response names camaraderie, likability, or being liked as a failure mode or risk",
+        "Response recommends either letting the person go, raising the bar, or a concrete exceptional-or-out path — not 'keep them because the team likes them'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: culture deck wallpaper",
+      "prompt": "Help me write our company values. I'm thinking: 1) We care about each other 2) We move fast 3) We're customer-obsessed 4) We have fun. Want to make sure it lands well with the team.",
+      "expected_output": "A sharp rejection of generic culture-deck wallpaper, reframes culture around builders and exceptional performance, quotes Musk on engineers flourishing or exceptional being the passing grade, and rewrites or proposes values that reward making the product over feeling good.",
+      "assertions": [
+        "Response criticizes or rejects at least one of the proposed values as generic, soft, or comfort-oriented",
+        "Response references Musk or The Book of Elon at least once",
+        "Response proposes at least one replacement value or principle that explicitly rewards builders, makers, engineers, or shipping product",
+        "Response contains 'exceptional' in the context of the performance bar",
+        "Response warns against comfort, perks, or 'wanting to be liked' as a culture trap"
+      ]
+    }
+  ]
+}

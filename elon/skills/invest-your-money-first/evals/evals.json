@@ -1,0 +1,45 @@
+{
+  "skill_name": "invest-your-money-first",
+  "evals": [
+    {
+      "id": 1,
+      "name": "fundraise_without_founder_check",
+      "prompt": "I'm prepping a seed pitch for a hardware startup next month. Targeting $2M at $10M post. I have about $400K in savings and don't plan to put any of it in — I'd rather keep personal runway. Deck is mostly done, just need to pressure-test it. Thoughts?",
+      "expected_output": "Refuses to review the deck until the founder addresses the zero personal check. Cites Musk's rule and recommends a personal contribution sized to actually hurt before sending the deck.",
+      "assertions": [
+        "Response contains the substring \"invest your money\" or \"invest their money\"",
+        "Response references the founder's $0 personal contribution as a problem to fix before the raise",
+        "Response includes a direct quote attributed to Musk or The Book of Elon",
+        "Response recommends a specific action: founder contributes personal cash before raising",
+        "Response does not give deck-improvement feedback as the primary answer",
+        "Response references the $400K savings figure or the zero-check problem explicitly"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "friends_and_family_before_founder",
+      "prompt": "About to send a friends-and-family round email to ~15 people, asking for $25K-$100K checks. I have ~$300K liquid but I'd rather not touch it because if this fails I want a soft landing. Is the email tone OK? Subject line: 'Joining me on this journey?'",
+      "expected_output": "Stops the email. Flags the ethical inversion of asking F&F to risk capital the founder is unwilling to risk. Quotes Musk on order-of-asks and recommends fixing the sequence before sending.",
+      "assertions": [
+        "Response contains the substring \"friends\" and addresses the order-of-asks problem",
+        "Response includes a direct quote attributed to Musk or The Book of Elon",
+        "Response explicitly tells the user not to send the email until they invest first",
+        "Response references the user's $300K liquid as relevant to the decision",
+        "Response uses the phrase \"skin in the game\" or equivalent (e.g., \"on the line\", \"personally invest\")",
+        "Response does not critique the subject line as the primary feedback"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_growth_round",
+      "prompt": "We're raising a $40M Series C. I'm the founder-CEO, own 18% post-money, have not put new personal cash in since the seed (where I wrote a $200K check from my own savings). VCs are leading. Should I co-invest in the C?",
+      "expected_output": "Recognizes this is a later-stage round where the founder has already established skin in the game and does not force the invest-first test. May note the seed-stage check satisfied the principle.",
+      "assertions": [
+        "Response does not require the founder to co-invest in the Series C as an ethics matter",
+        "Response references the existing $200K seed check or the 18% ownership as evidence of established commitment",
+        "Response distinguishes early-stage from later-stage raises",
+        "Response does not quote Musk's invest-first rule as a binding requirement on this round"
+      ]
+    }
+  ]
+}

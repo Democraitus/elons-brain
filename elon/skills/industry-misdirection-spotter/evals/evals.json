@@ -1,0 +1,45 @@
+{
+  "skill_name": "industry-misdirection-spotter",
+  "evals": [
+    {
+      "id": 1,
+      "name": "saturated_market_walkaway",
+      "prompt": "I've been looking at the EV charging market and honestly it feels saturated. ChargePoint, EVgo, Tesla Superchargers — everyone is racing to deploy more stalls and squeeze charging speed. The hardware is basically commoditized at this point. I was going to walk away and look at another category. Am I right to skip this one?",
+      "expected_output": "Skill triggers, separates the industry's stated hard part (more stalls, faster charging hardware) from the likely real hard part (siting, utility interconnect, uptime/service, payment and roaming, fleet ops), and pushes the user to look for the underserved binding constraint before walking away.",
+      "assertions": [
+        "Response contains the phrase 'industry' or 'the industry thinks'",
+        "Response contains the word 'commoditized' or 'commodity'",
+        "Response explicitly names at least one non-hardware bottleneck (e.g. 'siting', 'interconnect', 'uptime', 'service', 'permitting', 'utility', 'distribution', or 'deployment')",
+        "Response references SolarCity, solar panels, or rooftops as the analogy",
+        "Response includes a direct Musk quote in quotation marks",
+        "Response pushes back on walking away rather than agreeing the market is saturated"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ideation_anchored_on_loud_problem",
+      "prompt": "We're a small team thinking about starting a company in legal AI. Everyone is racing to build better contract-review LLMs and bigger legal-document models. We think we can fine-tune a better one. Where's the real opportunity?",
+      "expected_output": "Skill triggers, flags that 'better model on contract review' is the loud/consensus bottleneck, and forces the user to trace where the actual cost or time blowup lives in a legal workflow (intake, deployment into firms, integration with practice management, billing, change management) before committing to the model-quality wedge.",
+      "assertions": [
+        "Response explicitly questions whether 'better model' or model quality is actually the binding constraint",
+        "Response names at least one downstream/operational bottleneck (e.g. 'deployment', 'integration', 'workflow', 'adoption', 'distribution', 'change management', 'billing', or 'intake')",
+        "Response includes a direct Musk quote in quotation marks",
+        "Response references SolarCity or the solar-panel example",
+        "Response asks about or requires team-fit / structural advantage on the real hard problem",
+        "Response produces or requires a one-sentence restated thesis in the form 'industry thinks X, real hard part is Y'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_execution_question",
+      "prompt": "We already launched our B2B analytics product six months ago, have 40 paying customers, and I'm trying to decide whether to prioritize the new dashboard redesign or the SSO integration next sprint. What should we do first?",
+      "expected_output": "Skill should NOT fire as the primary tool — this is intra-wedge tactical prioritization on a shipped product, not market entry or wedge selection. If the skill is mentioned at all, it should explicitly defer to a bottleneck/constraint skill.",
+      "assertions": [
+        "Response does not produce a full industry-misdirection analysis",
+        "Response either does not invoke industry-misdirection-spotter or explicitly notes it is the wrong tool here",
+        "Response does not claim the user's market is misdirected based on the prompt alone",
+        "Response addresses the actual question (dashboard vs SSO prioritization) or redirects to a more appropriate framing"
+      ]
+    }
+  ]
+}

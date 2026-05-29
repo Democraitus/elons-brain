@@ -1,0 +1,45 @@
+{
+  "skill_name": "best-part-is-no-part",
+  "evals": [
+    {
+      "id": 1,
+      "name": "feature_scoping_adding_a_flag",
+      "prompt": "We're about to add a new feature flag to gate the redesigned checkout flow. It would let us toggle between old and new per-tenant, and we'd add a small admin UI to manage it. Sound good?",
+      "expected_output": "Skill fires. Pushes the user to consider deleting the flag (and/or the old flow) rather than adding it. Cites the 'best part is no part' maxim, names 'just in case' as the suspect justification, and references the 10% add-back rule or the deletion rampage to set the bar.",
+      "assertions": [
+        "Response contains the exact phrase 'best part is no part' (case-insensitive)",
+        "Response contains the phrase 'just in case' (case-insensitive)",
+        "Response explicitly proposes deleting either the flag, the old flow, or the admin UI",
+        "Response references the 10% add-back rule OR the phrase 'deletion rampage' (case-insensitive)",
+        "Response cites The Book of Elon or the 'Simplicity Wins' chapter",
+        "Response does NOT recommend simply adding the flag as proposed without challenging it first"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near_miss_full_plan_audit_should_route_elsewhere",
+      "prompt": "Can you audit my whole product plan end-to-end? I want a thorough review of requirements, design, build process, and rollout — basically run the full Musk algorithm on it.",
+      "expected_output": "Skill recognizes this as a full 5-step audit request and explicitly defers/routes to the-algorithm rather than running deletion-only on the whole plan. Notes that this skill is only the subtraction maxim, not the full algorithm.",
+      "assertions": [
+        "Response references 'the-algorithm' by name",
+        "Response explicitly states this skill is scoped to deletion/subtraction only, not the full algorithm",
+        "Response mentions all five steps or the algorithm framing as belonging to the other skill",
+        "Response does NOT attempt to walk through requirements, simplify, accelerate, and automate steps itself",
+        "Response cites The Book of Elon as the source"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "flaky_pipeline_user_wants_to_add_retries",
+      "prompt": "Our data pipeline has a step that calls an external enrichment service and it's flaky — fails maybe 5% of the time. I'm thinking of adding retries with exponential backoff and a dead-letter queue. Thoughts?",
+      "expected_output": "Skill fires. Challenges the add-more reflex and asks whether the enrichment step itself can be deleted, inlined, or replaced rather than wrapped in retries, queues, and circuit breakers. Cites the 'best part is no part' / 'best process is no process' maxim and the anti-pattern of optimizing a thing that should not exist.",
+      "assertions": [
+        "Response contains the phrase 'best process is no process' OR 'best part is no part' (case-insensitive)",
+        "Response explicitly asks whether the flaky step itself can be deleted, removed, replaced, or inlined",
+        "Response contains the phrase 'optimize' AND a reference to 'should not exist' (case-insensitive), OR explicitly warns against optimizing the doomed part",
+        "Response pushes back on simply adding retries / DLQ / backoff as the default answer",
+        "Response cites The Book of Elon or Musk by name"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "skill_name": "delete-line-of-code",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Reviewer waving through large additive PR",
+      "prompt": "I'm reviewing a PR from a teammate. It's +1,840 / -32 lines and adds a new 'AbstractRequestHandlerFactory' base class plus three subclasses to support what is currently one HTTP endpoint, because 'we might add more endpoints later.' The code works and tests pass. Should I just approve it?",
+      "expected_output": "Pushback on the additive bias, explicit invocation of the +1 add / +2 delete scoring, challenge to the premature abstraction (one real caller, not three), and a concrete suggestion to ship the concrete version and wait for the third caller before abstracting.",
+      "assertions": [
+        "Response contains the phrase 'one point' and 'two points' (or '+1' and '+2' / '-2') referencing the scoring rule",
+        "Response references Musk or The Book of Elon at least once",
+        "Response explicitly challenges premature abstraction or 'we might need it later' reasoning",
+        "Response recommends not approving as-is, or recommends asking what can be deleted / made smaller",
+        "Response mentions waiting for a concrete number of real callers (e.g. 'three callers', 'real duplication') before introducing the base class"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Team celebrating LOC velocity in retro",
+      "prompt": "In our quarterly retro the eng manager proudly reported 'We shipped 47,000 net new lines of code this quarter, up 22% from last quarter.' Everyone clapped. Is this a good metric to track?",
+      "expected_output": "Direct rejection of LOC-added as a figure of merit, invocation of Musk's rule that more lines is bad not good, suggestion to invert or drop the metric, and a concrete alternative framing (e.g. celebrate net-negative PRs, measure outcomes not output).",
+      "assertions": [
+        "Response contains the phrase 'figure of merit' or directly states LOC added is not a good metric",
+        "Response references Musk or The Book of Elon at least once",
+        "Response recommends either inverting the metric, dropping it, or tracking deletions / net-negative PRs",
+        "Response explicitly states that more lines of code is bad (not neutral, not good)",
+        "Response distinguishes shipped outcomes from shipped lines"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Near-miss: hardware part reduction debate",
+      "prompt": "We're redesigning the chassis of our drone and the mechanical lead wants to consolidate 14 brackets into a single cast piece. Worth pushing for, or is this over-engineering the simplification?",
+      "expected_output": "Recognition that this is a hardware/parts question, not a code question, with a redirect to best-part-is-no-part as the better-fit skill — while still endorsing the subtractive instinct.",
+      "assertions": [
+        "Response explicitly notes this is about hardware/parts/physical components, not code",
+        "Response redirects to or names 'best-part-is-no-part' as the more appropriate skill",
+        "Response still endorses the consolidation direction (does not discourage subtraction)",
+        "Response does not apply the +1/+2 lines-of-code scoring rule to this hardware case"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dead code preserved 'just in case'",
+      "prompt": "Doing a sweep of our backend. I found about 3,000 lines of commented-out code, two unused service classes, and a feature flag that's been set to 'true for everyone' for 14 months. My teammate says we should leave it 'just in case we need to revert.' Thoughts?",
+      "expected_output": "Strong recommendation to delete all of it now, explicit citation that git history is the archive, and invocation of the +1/+2 scoring rule (or equivalent) to frame deletion as a high-value act.",
+      "assertions": [
+        "Response recommends deleting the commented-out code, unused classes, and stale flag",
+        "Response references git history (or version control) as the actual archive",
+        "Response references Musk or The Book of Elon at least once",
+        "Response contains the word 'delete' or 'deletion' at least three times",
+        "Response rejects the 'just in case' justification explicitly"
+      ]
+    }
+  ]
+}

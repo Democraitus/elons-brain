@@ -1,0 +1,46 @@
+{
+  "skill_name": "train-aesthetic-eye",
+  "evals": [
+    {
+      "id": 1,
+      "name": "mockup-feels-off-cant-articulate",
+      "prompt": "Looking at the new pricing page mockup our designer sent. Something feels off but I genuinely can't tell what. The team is on the call and we need to approve or reject in 10 minutes. Help me figure out why I don't like it.",
+      "expected_output": "Skill should force conscious decomposition: name the subconscious verdict, list geometry/proportion issues, enumerate small details, check aesthetic-utility tradeoff. Should quote Musk on bringing subconscious awareness into conscious awareness.",
+      "assertions": [
+        "Response contains the word 'geometry' or quotes 'Look at each object's geometry'",
+        "Response contains the phrase 'subconscious' or 'conscious awareness'",
+        "Response instructs the user to enumerate or list specific small details (spacing, alignment, kerning, contrast, weight, radius, or similar concrete element names)",
+        "Response references Musk or The Book of Elon at least once",
+        "Response does not tell the user that taste is purely subjective or that they should just trust the designer",
+        "Response distinguishes the first-impression verdict from the analytical decomposition step"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ship-mvp-polish-later",
+      "prompt": "We're three days from launch. The onboarding flow works but it looks rough — engineer-built UI, inconsistent spacing, default system fonts, no empty states. Team consensus is ship it now and polish in v2. I'm the only one hesitating. Am I being precious?",
+      "expected_output": "Skill should push back on 'polish later' as a failure mode, invoke the 'users notice subconsciously' point, and force the user to enumerate which specific details must be right before ship rather than waving through.",
+      "assertions": [
+        "Response explicitly challenges or names 'polish later' / 'we'll polish later' as a failure pattern",
+        "Response quotes or paraphrases Musk on users noticing subconsciously even when they cannot articulate it",
+        "Response references attention to detail or quotes 'attention to detail is essential'",
+        "Response tells the user to produce a concrete list of specific details that must be fixed before ship",
+        "Response references Musk or The Book of Elon at least once",
+        "Response does not capitulate to the team-consensus 'ship it' framing without challenge"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "internal-tool-no-one-cares",
+      "prompt": "It's an internal admin dashboard. Five people will ever use it. Why would I waste cycles making it look good? Just want a sanity check before I tell the designer to stop refactoring the layout.",
+      "expected_output": "Skill should resist the 'no one cares' framing, invoke the 'SUV is harder than sports car' principle (boring surfaces are where taste matters most), and force the user to decide based on whether the team's aesthetic eye is being trained or decayed — but should also honor the When-NOT-to-use clause if the artifact is genuinely throwaway.",
+      "assertions": [
+        "Response challenges the 'users won't notice' or 'no one cares' framing rather than agreeing with it",
+        "Response references the harder-surface principle (sedan/SUV harder than sports car) OR the idea that boring/internal surfaces are where eye-training happens",
+        "Response references the double-edged-sword consequence that trained eyes cannot un-see (or quotes 'drives me bananas')",
+        "Response references Musk or The Book of Elon at least once",
+        "Response acknowledges a legitimate exception only if the artifact is truly throwaway / no perceptual surface, not merely 'internal'"
+      ]
+    }
+  ]
+}

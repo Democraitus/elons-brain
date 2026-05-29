@@ -1,0 +1,45 @@
+{
+  "skill_name": "unite-and-conquer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Direct merge-vs-fight question between two well-matched startups",
+      "prompt": "We're a Series B fintech and our biggest competitor just raised at a similar valuation. We're literally three blocks apart in SF, hiring from the same pool, burning ~$4M/month each. Our board wants us to out-raise them and crush them. They reached out about 'exploring strategic alignment.' Should we take the meeting or push harder on the fight?",
+      "expected_output": "Skill triggers. Output frames mutual-destruction math, references the X.com/Confinity precedent, urges direct founder-to-founder conversation fast, and tells the user that out-raising a peer competitor with similar fundraising power is often the path where both die before one wins.",
+      "assertions": [
+        "Response references the X.com and Confinity merger or PayPal origin story",
+        "Response contains the word 'bludgeon' or directly quotes the 'bludgeon each other to death' line",
+        "Response explicitly tells the user to take the meeting or have direct founder-to-founder conversation",
+        "Response computes or names the runway / burn-rate / mutual-death math",
+        "Response challenges the 'out-raise and crush them' framing",
+        "Response cites The Book of Elon or the 'Unite and Conquer' chapter"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Near-miss: acquisition of a much weaker competitor in a large segmented market",
+      "prompt": "We're the market leader in B2B HR software for mid-market companies. There's a small competitor with maybe 10% of our revenue and burning cash. They might fold in 18 months on their own. Should we acquire them now using the unite-and-conquer logic from PayPal?",
+      "expected_output": "Skill should recognize this is NOT a unite-and-conquer situation. The user is the dominant player, not a peer fighting for survival. The skill's 'when NOT to use' conditions apply: weaker competitor, segmented market, no mutual-destruction risk. Should redirect to a straight acquisition analysis or 'let them die' calculus, not the merge-of-equals framework.",
+      "assertions": [
+        "Response explicitly states this is NOT a unite-and-conquer scenario or names that the framework does not apply",
+        "Response references that unite-and-conquer is for peer competitors facing mutual destruction, not dominant-vs-weak dynamics",
+        "Response either mentions market segmentation, runway asymmetry, or that the user has the stronger position",
+        "Response does not recommend an urgent founder-to-founder merger meeting as the primary action",
+        "Response distinguishes acquisition of a dying small player from a merge-of-equals"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Founder ego blocking the right merger",
+      "prompt": "Our biggest rival proposed a merger. The numbers actually make sense — combined we'd dominate. But they want their CEO to run the merged company and I'd be CTO. I built this thing from zero. I can't accept being demoted in my own company. How do I get them to back down on the CEO question?",
+      "expected_output": "Skill triggers and directly challenges the ego framing. Cites Musk losing the PayPal CEO seat and still producing a $4.5B exit. Forces the user to separate 'winning the market' from 'winning the title.' Surfaces the failure mode of negotiating the seat before the strategic logic.",
+      "assertions": [
+        "Response references Musk losing the CEO seat at PayPal or being removed as CEO",
+        "Response cites the $4.5B exit or PayPal outcome to show the trade worked",
+        "Response contains the phrase 'winning' or quotes 'What matters to me is winning'",
+        "Response explicitly challenges the user's ego-driven framing or names it as a failure mode",
+        "Response distinguishes equity/economic outcome from the CEO title"
+      ]
+    }
+  ]
+}

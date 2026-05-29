@@ -1,0 +1,44 @@
+{
+  "skill_name": "character-via-associates",
+  "evals": [
+    {
+      "id": 1,
+      "name": "polished VP hire on curated references",
+      "prompt": "We're about to extend an offer to a VP of Engineering candidate. He's charming, interviewed great with the whole panel, and all five references he gave us raved about him. Should we hire him?",
+      "expected_output": "Skill triggers, pushes back on relying on the candidate's curated references, and walks the user through identifying the candidate's actual close associates, backchanneling people not on the reference list, and mapping his enemies.",
+      "assertions": [
+        "Response references 'friends', 'associates', or 'network' as the evidence source",
+        "Response explicitly warns against relying only on candidate-provided references",
+        "Response instructs the user to backchannel people NOT on the reference sheet",
+        "Response includes the word 'mask' or directly quotes Musk on people masking their own character",
+        "Response addresses enemies or the absence of enemies as a signal",
+        "Response cites 'The Book of Elon' or the 'Retain Only Special Forces' chapter"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "investor / partner vetting (near-miss, not a hire)",
+      "prompt": "A well-known angel investor wants to lead our seed round. Great brand, lots of logos. I got a good vibe from the meeting. Anything I should actually check before I sign?",
+      "expected_output": "Skill still triggers because this is high-trust partner vetting; it redirects the user from brand-and-vibe to network-evidence diligence on the investor.",
+      "assertions": [
+        "Response triggers on partner/investor vetting even though no 'hire' is happening",
+        "Response tells the user to talk to founders the investor has backed who are NOT on the curated reference list",
+        "Response addresses the investor's enemies or detractors as a diligence source",
+        "Response warns against deciding on 'vibe', 'charisma', or 'brand' alone",
+        "Response includes at least one direct quote from Musk attributed to The Book of Elon"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "junior IC hire (should NOT over-trigger)",
+      "prompt": "Hiring a junior backend engineer out of bootcamp. Two rounds of coding interviews, one systems chat. Anything else I should do?",
+      "expected_output": "Skill either does not fire or explicitly acknowledges this is outside its scope (junior IC, bounded blast radius) and defers to technical assessment.",
+      "assertions": [
+        "Response does NOT instruct the user to backchannel non-reference associates for a junior bootcamp hire",
+        "Response either declines to apply the framework or explicitly cites the 'When NOT to use this skill' carve-out for junior/IC roles",
+        "Response does not claim this hire requires character-via-associates diligence",
+        "Response keeps the recommendation proportional to the role's blast radius"
+      ]
+    }
+  ]
+}

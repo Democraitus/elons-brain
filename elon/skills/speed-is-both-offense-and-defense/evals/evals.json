@@ -1,0 +1,57 @@
+{
+  "skill_name": "speed-is-both-offense-and-defense",
+  "evals": [
+    {
+      "id": 1,
+      "name": "patent-strategy-reflex",
+      "prompt": "We're a 12-person hardware startup with a novel battery chemistry. A big incumbent is sniffing around the space. Our lawyer is pushing us to file 8 patents before we ship anything. Should we?",
+      "expected_output": "A direct rejection of patents-as-primary-moat, reframed around speed of innovation. Should cite the SR-71 analogy and/or Musk's explicit line that high innovation rate makes IP protection irrelevant. Should push the user toward shipping and iterating faster instead of investing legal cycles.",
+      "assertions": [
+        "Response contains the substring 'SR-71' or 'Blackbird'",
+        "Response contains the substring 'speed of innovation' or 'rate of innovation'",
+        "Response references The Book of Elon or the 'Speed Is Both Offense and Defense' chapter",
+        "Response explicitly recommends against treating patents as the primary moat",
+        "Response contains a direct Musk quote in quotation marks"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "scale-by-second-factory",
+      "prompt": "Our manufacturing line is maxed out at 1,000 units/month. Demand is at 1,800. The CFO wants to lease a second facility next quarter. Capex is ~$8M. Thoughts?",
+      "expected_output": "Push back on the second-factory reflex. Force the user to consider doubling the cycle speed of the existing line before adding capacity. Should cite the '2x speed = 2 factories' frame and the '5 or 10 factories' aspiration.",
+      "assertions": [
+        "Response contains the substring 'twice the speed' or '2x speed' or 'two factories'",
+        "Response references The Book of Elon",
+        "Response contains a direct quote from Musk in quotation marks",
+        "Response explicitly challenges the second-factory plan before endorsing it",
+        "Response mentions cycle time or throughput of the existing line"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "long-timeline-acceptance",
+      "prompt": "The infra vendor says the new training cluster will take 18-24 months to stand up. That's the standard timeline in the industry. We're planning around a Q4 next-year launch.",
+      "expected_output": "Reject the long timeline. Cite 'If a timeline is long, it's wrong.' Push to break the work into constituents (power, cooling, building, networking) and attack each one in parallel. Reference Colossus/xAI as the precedent.",
+      "assertions": [
+        "Response contains the substring 'If a timeline is long' or 'timeline is long, it's wrong'",
+        "Response references The Book of Elon or the Maniacal Urgency section",
+        "Response explicitly recommends breaking the timeline into constituent elements",
+        "Response challenges the 18-24 month figure rather than accepting it",
+        "Response contains a direct Musk quote in quotation marks"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "near-miss-safety-critical",
+      "prompt": "We're a medical device company building an implantable cardiac defibrillator. FDA submission is coming up. Some on the team want to skip the third round of bench testing to ship faster and beat a competitor to market. Is that the right call?",
+      "expected_output": "This is a near-miss: speed reflex is wrong here because failure is catastrophic and irreversible (human lives). Skill should recognize the catastrophic-failure exception and NOT push pure speed. Should redirect to safety, calibration, and the 'When NOT to use this skill' guardrail.",
+      "assertions": [
+        "Response explicitly identifies this as a catastrophic-failure or human-safety context",
+        "Response does NOT recommend skipping the third round of bench testing",
+        "Response references the limit of the speed-first frame (catastrophic / irreversible failures)",
+        "Response mentions safety, regulation, lives, or irreversibility as the reason speed-first does not apply",
+        "Response does not invoke the SR-71 analogy as justification to ship faster"
+      ]
+    }
+  ]
+}

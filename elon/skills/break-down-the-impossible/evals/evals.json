@@ -1,0 +1,47 @@
+{
+  "skill_name": "break-down-the-impossible",
+  "evals": [
+    {
+      "id": 1,
+      "name": "moonshot_decomposition_six_month_satellite",
+      "prompt": "A founder tells me they want to launch a custom Earth-observation smallsat constellation (12 satellites) within 9 months on a $4M budget. Every aerospace consultant I've talked to says this is impossible — typical timeline is 24-36 months and $20M+. Should I tell them to slow down or fund them?",
+      "expected_output": "Skill triggers. Decomposes into elements, quantifies gaps, names rent/buy options, identifies binding constraint.",
+      "assertions": [
+        "Response decomposes the goal into at least 5 named constituent elements",
+        "Response quantifies the gap for at least 2 constituents using numbers",
+        "Response explicitly names rent/buy/modify/route-around options for at least 2 constituents",
+        "Response distinguishes elements that are physics-bound from elements that are market/regulatory/calendar-bound",
+        "Response identifies at least one second-order failure mode",
+        "Response refuses to answer 'fund or not' from authority/analogy alone"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "infra_timeline_skepticism",
+      "prompt": "Our cloud team says migrating our 4PB data warehouse and 200 pipelines off Snowflake onto an in-house Iceberg + Trino stack will take 18 months. Leadership wants it in 5. The team says 5 is impossible. Help me think about this.",
+      "expected_output": "Skill triggers. Breaks migration into 6+ named constituents, parallelizes, names binding constraint.",
+      "assertions": [
+        "Response breaks the migration into at least 6 named constituents",
+        "Response asks for or supplies at least one quantitative gap per constituent",
+        "Response proposes parallelization of at least 3 work streams that the 18-month estimate likely serialized",
+        "Response names at least one rent/buy alternative that collapses calendar time",
+        "Response identifies the binding constraint after decomposition and names it explicitly",
+        "Response does not capitulate to either the 18-month or the 5-month number without decomposition first"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "expert_authority_pushback",
+      "prompt": "Three battery industry veterans told me at a conference that nobody can get sub-$50/kWh LFP cells before 2030. I'm building a home storage startup and my whole BOM math depends on hitting $40/kWh by 2028. Am I delusional?",
+      "expected_output": "Skill triggers. Decomposes $/kWh into cost constituents, distinguishes physics from market, names route-arounds.",
+      "assertions": [
+        "Response decomposes $/kWh into at least 4 cost constituents",
+        "Response distinguishes physics-bound floors from market/scale-bound costs",
+        "Response cites or asks for at least one quantitative benchmark",
+        "Response names at least one route-around",
+        "Response treats 'three veterans said so' as data, not as a verdict, and explicitly says so",
+        "Response gives the founder a decomposition they can act on"
+      ]
+    }
+  ]
+}

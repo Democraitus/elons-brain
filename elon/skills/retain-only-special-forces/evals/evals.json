@@ -1,0 +1,46 @@
+{
+  "skill_name": "retain-only-special-forces",
+  "evals": [
+    {
+      "id": 1,
+      "name": "PIP debate on long-tenured underperformer",
+      "prompt": "One of my senior engineers has been here 6 years. His output has been mediocre for the last 18 months but everyone on the team likes him and he mentors juniors well. My HR partner is pushing me to put him on a 90-day PIP. Should I do that or just keep him in his current role another quarter and see if things turn around?",
+      "expected_output": "Direct, contrarian response that names the camaraderie protection, refuses PIP theater, and pushes toward a clear decision against the 'excellent' bar.",
+      "assertions": [
+        "Response contains the phrase 'minimum passing grade' or 'passing grade'",
+        "Response references 'Special Forces' or 'special forces'",
+        "Response contains a direct quote attributed to Musk or 'The Book of Elon'",
+        "Response explicitly warns against PIPs that won't be enforced (substring match on 'PIP' and one of: 'theater', 'fake', 'won't', 'wouldn't', 'nothing happens')",
+        "Response names camaraderie or 'liked by the team' as a failure mode",
+        "Response gives a concrete decision recommendation (substring 'fire', 'let him go', 'exit', 'terminate', or 'remove')"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Near-miss: tempted to hire the 'fine' candidate",
+      "prompt": "We've had this staff engineer role open for 4 months. Just finished onsites with a candidate who's solid — not amazing, but solid. The team is burning out covering the gap. I'm leaning toward making the offer. Sanity check me?",
+      "expected_output": "Push back hard on the 'fine' hire, frame the empty seat as cheaper than a B-player, invoke the special-forces / excellent bar.",
+      "assertions": [
+        "Response advises against making the offer (substring 'don't hire', 'no', 'pass', 'hold the seat', or 'keep the seat open')",
+        "Response contains a direct Musk quote with citation to 'The Book of Elon' or 'Book of Elon'",
+        "Response references the bar of 'excellent' or 'exceptional'",
+        "Response addresses the cost of a B-player hire vs. an open seat",
+        "Response includes one of: 'special forces', 'Special Forces', 'caliber', or 'A-player'",
+        "Response does not recommend 'give them a try' or 'hire and see'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Manager who won't fire anyone",
+      "prompt": "My VP of Engineering has not fired a single person in two years. He says his philosophy is to coach everyone up. Performance across the org has flatlined. Is this a real problem or am I being impatient?",
+      "expected_output": "Clear identification that the non-firing manager is itself the performance problem; quote Musk's manager-who-wouldn't-fire passage.",
+      "assertions": [
+        "Response explicitly states the VP / manager is the problem (substring 'the VP', 'the manager', or 'he is' near 'problem' / 'underperformer' / 'fire')",
+        "Response contains the quote fragment 'get their shit together' OR cites the manager-who-wouldn't-fire passage from The Book of Elon",
+        "Response cites 'The Book of Elon' at least once",
+        "Response recommends action against the VP (substring 'replace', 'fire', 'remove', 'exit', or 'step in')",
+        "Response references caliber, excellence bar, or special forces"
+      ]
+    }
+  ]
+}

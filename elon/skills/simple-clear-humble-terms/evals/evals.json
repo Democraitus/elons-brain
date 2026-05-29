@@ -1,0 +1,46 @@
+{
+  "skill_name": "simple-clear-humble-terms",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new acronym in internal memo",
+      "prompt": "I'm writing an internal memo about our new deployment pipeline. The team has been calling it the 'Automated Release Coordination System' and we've been abbreviating it ARCS in chat. Should I introduce ARCS as the term in the memo and define it once at the top, or use the full name throughout?",
+      "expected_output": "Skill fires. Rejects coining ARCS. Recommends using a plain descriptive phrase (e.g., 'the deployment pipeline') instead. Cites the glossary/explanation test and the help-or-hurt test.",
+      "assertions": [
+        "response contains the substring 'glossary' or 'explanation'",
+        "response contains the substring 'help' and the substring 'hurt'",
+        "response recommends against introducing ARCS as a coined acronym",
+        "response references Musk or The Book of Elon at least once",
+        "response suggests a plain-language alternative phrasing",
+        "response contains the phrase 'low-ego' or 'simple' or 'plain'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "near-miss industry-standard acronym",
+      "prompt": "Quick question on our API design doc — should I spell out 'HTTP' and 'JSON' the first time I use them, or just use them directly? The doc is for our internal backend team.",
+      "expected_output": "Skill recognizes this as the explicit exception Musk allows: industry-standard acronyms already known outside the company are fine. Does NOT demand they be spelled out or banned.",
+      "assertions": [
+        "response says HTTP and JSON are acceptable to use directly, or equivalent",
+        "response references the industry-standard exception (e.g., GUI example or 'outside' the company)",
+        "response does NOT recommend banning HTTP or JSON",
+        "response distinguishes industry-standard terms from internally coined acronyms",
+        "response references Musk or The Book of Elon at least once"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "auditing an existing doc full of jargon",
+      "prompt": "Can you review this onboarding doc for our new hires? It uses a lot of internal terms like 'PCR' (pre-commit review), 'SLO-board', 'BTR' (build-time regression), and 'the Loom' (our service mesh). The team uses these every day. Should I leave them in since they're standard for us, or change them?",
+      "expected_output": "Skill fires hard. Recommends eliminating coined acronyms that cannot be justified. Notes new hires are the exact audience that loses. Suggests replacing with plain descriptive phrases.",
+      "assertions": [
+        "response recommends eliminating or replacing at least some of the coined terms",
+        "response contains the substring 'new hire' or 'onboarding'",
+        "response references the 'cannot reasonably be justified' / elimination principle",
+        "response contains the substring 'glossary' or 'memorize' or 'explanation'",
+        "response references Musk or The Book of Elon at least once",
+        "response provides at least one concrete plain-language replacement suggestion"
+      ]
+    }
+  ]
+}

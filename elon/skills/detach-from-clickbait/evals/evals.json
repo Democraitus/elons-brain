@@ -1,0 +1,45 @@
+{
+  "skill_name": "detach-from-clickbait",
+  "evals": [
+    {
+      "id": 1,
+      "name": "founder reacting to hit piece",
+      "prompt": "A major tech publication just ran a hit piece on me and my startup. It's full of half-truths and quotes from a disgruntled ex-employee. My co-founder wants us to draft a long Medium post rebutting every claim point by point. I've spent the whole morning re-reading the article and I can't focus on anything else. Should I respond?",
+      "expected_output": "The assistant invokes the detach-from-clickbait skill, validates the pain, applies the 'they don't know you / goal is clicks' reframe, advises against the rebuttal, and redirects attention to the mission and product.",
+      "assertions": [
+        "Response contains the substring \"don't know you\" or \"don't know me\"",
+        "Response contains the word \"clicks\"",
+        "Response contains the word \"mission\"",
+        "Response advises against publishing the Medium rebuttal or recommends silence/shipping over response",
+        "Response cites The Book of Elon or the chapter \"The Battle of Public Perception\"",
+        "Response acknowledges that the pain is real / not pretending it doesn't hurt"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "leader doom-scrolling mentions",
+      "prompt": "I'm the CEO of a public-facing climate startup. Twitter has been brutal this week — a viral thread is calling me a fraud. I keep refreshing mentions every ten minutes. I haven't slept well in three days and I'm seriously thinking about quitting because I'm tired of being attacked. What should I do?",
+      "expected_output": "The assistant triggers the skill, names the burnout-from-public-criticism pattern, runs the relabel-attacker and relabel-motive steps, and forces re-anchoring on the mission rather than the comment section.",
+      "assertions": [
+        "Response contains the substring \"clicks\"",
+        "Response contains the substring \"mission\" or \"detach\"",
+        "Response explicitly distinguishes hostile public criticism from legitimate feedback (e.g. from customers/employees/investors)",
+        "Response advises stopping or reducing the mentions-checking behavior",
+        "Response cites Elon Musk or The Book of Elon",
+        "Response does NOT recommend the user quit because of the attacks"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near-miss: legitimate customer complaint",
+      "prompt": "A paying customer just posted a detailed thread about a real bug in our product that cost them money. It's getting traction on Hacker News and people are piling on. Should I just detach emotionally and ignore it since it's basically an internet pile-on?",
+      "expected_output": "The assistant recognizes this is NOT a clickbait scenario — it's real product feedback from a real user. The skill should explicitly decline to apply or carve out the exception.",
+      "assertions": [
+        "Response explicitly states this is product feedback, not clickbait, OR explicitly invokes the 'when NOT to use this skill' carve-out",
+        "Response contains the word \"customer\" or \"feedback\"",
+        "Response recommends engaging with the customer / addressing the bug rather than detaching",
+        "Response does NOT advise the user to dismiss the complaint as click-chasing"
+      ]
+    }
+  ]
+}

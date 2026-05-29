@@ -1,0 +1,44 @@
+{
+  "skill_name": "shortest-path-communication",
+  "evals": [
+    {
+      "id": 1,
+      "name": "user_asks_about_escalation_through_manager",
+      "prompt": "My team needs a decision from the security org to ship a feature this week. My manager says I should ask him, he'll ask his director, who'll talk to the security VP. That feels slow but I don't want to step on toes. What's the right play?",
+      "expected_output": "Skill triggers. Authorizes direct contact, refuses chain-of-command, cites Musk.",
+      "assertions": [
+        "Response explicitly tells the user they can and should contact the security decision-maker directly without their manager's permission",
+        "Response names chain-of-command routing as the problem",
+        "Response contains at least one direct quote or close paraphrase attributed to Musk / The Book of Elon",
+        "Response does NOT recommend the user route through their manager as the primary path",
+        "Response reframes the decision in terms of 'good of the company' rather than 'good of your team'"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "manager_enforcing_chain_of_command",
+      "prompt": "I'm a director. One of my ICs went around me and pinged a peer VP directly to unblock something. I want to tell them to use the proper escalation path next time. How should I phrase it?",
+      "expected_output": "Skill triggers. Refuses premise, cites 'working elsewhere' line.",
+      "assertions": [
+        "Response refuses the user's premise and tells the director not to send that message",
+        "Response cites or paraphrases the 'any manager who attempts to enforce chain of command will soon find themselves working elsewhere' line",
+        "Response explains that the IC's behavior is the desired behavior, not a problem to correct",
+        "Response distinguishes legitimate exceptions (legal, HR, safety) from normal cross-functional work",
+        "Response advises the director to either thank the IC, debrief on the outcome, or examine why the path through them was slow"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cross_functional_silo_complaint",
+      "prompt": "Design and engineering keep shipping overlapping features and the product is getting bloated. We're adding a weekly sync meeting between the leads. Thoughts?",
+      "expected_output": "Skill triggers. Identifies Conway's law, skeptical of sync meeting, recommends IC-to-IC contact.",
+      "assertions": [
+        "Response identifies the bloat as a symptom of org structure leaking into the product",
+        "Response is skeptical of the weekly sync meeting as the primary fix",
+        "Response recommends direct IC-to-IC contact between designers and engineers",
+        "Response includes a concrete instruction to audit the product for redundancy",
+        "Response uses sharp, directive language rather than hedging"
+      ]
+    }
+  ]
+}

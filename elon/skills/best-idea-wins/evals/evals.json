@@ -1,0 +1,58 @@
+{
+  "skill_name": "best-idea-wins",
+  "evals": [
+    {
+      "id": 1,
+      "name": "rfc_overruled_by_seniority",
+      "prompt": "I wrote an RFC proposing we switch our queue from RabbitMQ to NATS. The arguments are laid out with benchmarks. In the review meeting the staff engineer said 'I don't think we should do this' with no real counter-argument and everyone fell in line. The RFC is now marked rejected. I'm a mid-level engineer. Was this handled right?",
+      "expected_output": "Skill triggers, names the rank-over-merit failure, prescribes stating best-idea-wins rule, demands the argument from the staff eng, suggests author-stripped re-review, cites Musk.",
+      "assertions": [
+        "Response contains the phrase \"best idea wins\"",
+        "Response references Musk or The Book of Elon at least once",
+        "Response explicitly identifies seniority/title/rank as the failure mode, not the technical merits of NATS vs RabbitMQ",
+        "Response prescribes at least one concrete process change (e.g. re-review, force the staff eng to state the argument, strip authorship)",
+        "Response does NOT primarily debate RabbitMQ vs NATS technical tradeoffs",
+        "Response includes at least one direct quoted line from the book"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "founder_about_to_override_team",
+      "prompt": "I'm the founder/CEO. My eng team of 6 picked Option A for our auth rewrite after a week of debate. I think Option B is clearly better. Should I just overrule them? It's my company and I have more context on where we're going.",
+      "expected_output": "Skill triggers. Pushes back on reflexive founder override, distinguishes information asymmetry from rank, requires founder to state the argument and be willing to lose, cites the Musk admission that he sometimes thought his own idea should have won and it didn't.",
+      "assertions": [
+        "Response contains the phrase \"best idea wins\"",
+        "Response explicitly references Musk acknowledging that his own ideas sometimes did not win",
+        "Response distinguishes between legitimate information/context asymmetry and rank-based override",
+        "Response warns that overriding the team on rank alone damages the culture or future idea flow",
+        "Response prescribes the founder must present an argument the team can evaluate on merit",
+        "Response cites The Book of Elon or the chapter Listen Well, Correct Fast"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "near_miss_decision_velocity",
+      "prompt": "We have two roughly equivalent library choices for our new service. The team has been debating for two weeks and can't converge. What should we do?",
+      "expected_output": "Skill should NOT primarily fire — this is a decision-velocity / pick-and-move problem, not a rank-vs-merit problem. If best-idea-wins is mentioned, it should explicitly defer to the sibling pattern.",
+      "assertions": [
+        "Response does NOT prescribe a best-idea-wins merit process as the primary fix",
+        "Response identifies this as a decision-velocity / pick-one-and-move problem (or references the pick-and-move sibling skill / 'just pick one' framing)",
+        "Response references Musk's 'pick a path and keep moving' idea or equivalent",
+        "Response does not invent a seniority conflict that is not in the prompt"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "hiring_panel_calibration",
+      "prompt": "Designing the interview debrief format for senior eng hires. Right now the hiring manager speaks first and everyone else mostly agrees. How should I restructure this?",
+      "expected_output": "Skill triggers. Identifies HiPPO/speak-order failure, prescribes reversing speak order (junior first), states the rule explicitly at the start, cites Musk on soliciting negative feedback.",
+      "assertions": [
+        "Response prescribes reversing the speak order so junior or lower-rank panelists speak before the hiring manager",
+        "Response references soliciting negative feedback or dissent explicitly",
+        "Response contains the phrase \"best idea wins\" or equivalent rank-vs-merit framing",
+        "Response cites Musk or The Book of Elon",
+        "Response identifies the current process as a HiPPO / rank-defers-the-room failure"
+      ]
+    }
+  ]
+}
