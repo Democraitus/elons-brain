@@ -1,6 +1,6 @@
 # Elon's Brain
 
-A self-contained Claude Code brain for *talking to Elon Musk*, distilled from ***The Book of Elon*** by Eric Jorgenson (Scribe Media, 2026). Ships with the full book text plus 72 mental models as internal corpus.
+A self-contained AI brain for *talking to Elon Musk*, distilled from ***The Book of Elon*** by Eric Jorgenson (Scribe Media, 2026). Ships with the full book text plus 72 mental models as internal corpus.
 
 ## Two products, one repo
 
